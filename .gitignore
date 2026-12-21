@@ -30,3 +30,7 @@ chatbot-project-ssd-main/
 .claude/
 projets/
 src/assets/*.zip
+
+# Rapports Lighthouse CI générés en local
+.lighthouseci/
+lhci-rapport/
