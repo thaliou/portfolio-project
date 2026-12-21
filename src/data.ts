@@ -69,7 +69,7 @@ export interface Profil {
   langues: { langue: string; niveau: string; code: string }[];
   email: string;
   telephone: { affiche: string; international: string };
-  /** Chemin du CV dans public/. */
+  /** Chemin du CV dans public/ (ex. "/cv-aliou-thiam.pdf") ; vide = pas de bouton ni de lien vers le CV. */
   cv: string;
   photo: ImageKey;
   photoAlt: string;
@@ -182,7 +182,7 @@ export const profil: Profil = {
   ],
   email: "thiam.aliou@uam.edu.sn",
   telephone: { affiche: "+221 70 867 67 63", international: "+221708676763" },
-  cv: "/cv-aliou-thiam.pdf",
+  cv: "", // À COMPLÉTER : remettre le CV à jour, le déposer dans public/ et indiquer son chemin ici.
   photo: "img.jpeg",
   photoAlt: "Portrait d'Aliou Thiam",
 };

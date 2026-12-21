@@ -60,7 +60,8 @@ export function llmsTxt() {
   ajouter("## Contact", "")
   ajouter(`- Site : ${url("/")}`, `- E-mail : ${profil.email}`, `- Téléphone : ${profil.telephone.affiche}`)
   for (const lien of liens) ajouter(`- ${lien.label} : ${lien.url}`)
-  ajouter(`- CV (PDF) : ${url(profil.cv)}`, "")
+  if (profil.cv) ajouter(`- CV (PDF) : ${url(profil.cv)}`)
+  ajouter("")
 
   ajouter("## Compétences", "")
   for (const groupe of competences) {

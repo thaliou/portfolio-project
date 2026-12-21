@@ -33,11 +33,14 @@ const Home = () => {
                         <Phone className="w-5 h-5" aria-hidden="true" />
                         {profil.telephone.affiche}
                     </a>
-                    <a href={profil.cv} download className="btn btn-outline btn-accent">
-                        <FileDown className="w-5 h-5" aria-hidden="true" />
-                        Télécharger mon CV
-                        <span className="text-xs font-normal">(PDF)</span>
-                    </a>
+                    {/* Affiché seulement si un CV est renseigné dans data.ts. */}
+                    {profil.cv && (
+                        <a href={profil.cv} download className="btn btn-outline btn-accent">
+                            <FileDown className="w-5 h-5" aria-hidden="true" />
+                            Télécharger mon CV
+                            <span className="text-xs font-normal">(PDF)</span>
+                        </a>
+                    )}
                 </div>
 
             </div>
