@@ -7,11 +7,11 @@ const Distinctions = () => {
     if (distinctions.length === 0) return null
 
     return (
-        <section id="Distinctions" aria-labelledby="Distinctions-titre" className="mt-10">
+        <section id="Distinctions" aria-labelledby="Distinctions-titre">
             <Title title={sections.distinctions.titre} id="Distinctions-titre" />
-            <ul className="grid md:grid-cols-3 gap-4">
+            <ul className="grid md:grid-cols-3 gap-6">
                 {distinctions.map((distinction) => (
-                    <li key={distinction.titre} className="flex items-start bg-base-300 p-5 rounded-xl shadow-lg">
+                    <li key={distinction.titre} className="carte flex items-start">
                         <Icon name={distinction.icone} className="w-8 h-8 text-accent shrink-0" />
                         <div className="ml-4">
                             <span className={`badge badge-sm mb-1 ${distinction.type === "prix" ? "badge-accent" : "badge-outline"}`}>

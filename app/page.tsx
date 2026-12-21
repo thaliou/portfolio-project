@@ -1,3 +1,4 @@
+import Bande from "@/components/Bande"
 import Competences from "@/components/Competences"
 import Distinctions from "@/components/Distinctions"
 import Experiences from "@/components/Experiences"
@@ -6,7 +7,23 @@ import Formation from "@/components/Formation"
 import Home from "@/components/Home"
 import Navbar from "@/components/Navbar"
 import Projects from "@/components/Projects"
+import { distinctions, formation } from "@/data"
 import { personneJsonLd } from "@/seo"
+
+// Sections de la page, dans l'ordre, chacune dans sa propre bande. Une
+// section vide (formation, distinctions) est retirée de la liste.
+const SECTIONS = [
+  { cle: "accueil", Composant: Home },
+  { cle: "competences", Composant: Competences },
+  { cle: "experiences", Composant: Experiences },
+  ...(formation.length > 0 ? [{ cle: "formation", Composant: Formation }] : []),
+  { cle: "projets", Composant: Projects },
+  ...(distinctions.length > 0 ? [{ cle: "distinctions", Composant: Distinctions }] : []),
+]
+
+// Les fonds alternent une bande sur deux, quelles que soient les sections
+// affichées ; le pied de page continue l'alternance.
+const fond = (index: number) => (index % 2 === 0 ? "a" : "b")
 
 // Page unique, entièrement rendue en HTML au moment du build.
 export default function Page() {
@@ -22,21 +39,14 @@ export default function Page() {
       <Navbar />
 
       <main id="contenu">
-        <div className="px-5 pb-5 md:px-[15%]">
-          <Home />
-        </div>
-
-        <Competences />
-
-        <div className="p-5 md:px-[15%]">
-          <Experiences />
-          <Formation />
-          <Projects />
-          <Distinctions />
-        </div>
+        {SECTIONS.map(({ cle, Composant }, index) => (
+          <Bande key={cle} fond={fond(index)}>
+            <Composant />
+          </Bande>
+        ))}
       </main>
 
-      <Footer />
+      <Footer fond={fond(SECTIONS.length)} />
     </>
   )
 }

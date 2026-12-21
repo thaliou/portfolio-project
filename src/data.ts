@@ -403,7 +403,8 @@ export const projets: Projet[] = [
     technologies: ["MongoDB", "Express", "React", "Node.js", "PowerAMC"],
     resultat:
       "Circuit de validation multi-rôles (enseignant, commission, comptabilité, rectorat, admin) pour les candidatures des enseignants-chercheurs.",
-    image: "projects/travel_platform.png",
+    // À COMPLÉTER : vraie capture d'écran (l'ancienne image, générée avec de faux
+    // chiffres, a été retirée) ; en attendant, une vignette du domaine s'affiche.
     note: "Code non public (propriété de l'UAM)",
   },
   {
