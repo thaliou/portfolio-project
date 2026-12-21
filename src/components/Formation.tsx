@@ -7,11 +7,11 @@ const Formation = () => {
     if (formation.length === 0) return null
 
     return (
-        <section id="Formation" aria-labelledby="Formation-titre" className="mt-10">
+        <section id="Formation" aria-labelledby="Formation-titre">
             <Title title={sections.formation.titre} id="Formation-titre" />
-            <ol className="flex flex-col space-y-4 md:w-2/3 mx-auto">
+            <ol className="flex flex-col space-y-4">
                 {formation.map((etape) => (
-                    <li key={`${etape.diplome}-${etape.periode}`} className="flex items-center bg-base-200 p-5 rounded-xl shadow-lg">
+                    <li key={`${etape.diplome}-${etape.periode}`} className="carte flex items-center">
                         <div className="p-2 bg-base-100 rounded-full self-start">
                             <Icon name="graduation-cap" className="w-6 h-6 text-accent" />
                         </div>

@@ -4,7 +4,7 @@ import Picture from "./Picture"
 
 const Home = () => {
     return (
-        <section id="Home" aria-labelledby="Home-titre" className="flex flex-col-reverse md:flex-row justify-center items-center md:my-32 my-10">
+        <section id="Home" aria-labelledby="Home-titre" className="flex flex-col-reverse md:flex-row md:justify-between items-center gap-10">
 
             <div className="flex flex-col md:max-w-xl">
                 <h1 id="Home-titre" className="text-5xl md:text-6xl font-bold text-center md:text-left mt-4 md:mt-0">
@@ -45,7 +45,7 @@ const Home = () => {
 
             </div>
 
-            <div className="md:ml-16 lg:ml-24 shrink-0">
+            <div className="shrink-0">
                 <Picture
                     image={profil.photo}
                     alt={profil.photoAlt}

@@ -6,11 +6,11 @@ const Experiences = () => {
     return (
         <section id="Experiences" aria-labelledby="Experiences-titre">
             <Title title={sections.experiences.titre} id="Experiences-titre" />
-            <ol className="flex flex-col space-y-4 md:w-2/3 mx-auto">
+            <ol className="flex flex-col space-y-4">
                 {experiences.map((experience) => (
                     <li
                         key={`${experience.poste}-${experience.periode}`}
-                        className="flex flex-col bg-base-200 p-5 rounded-xl shadow-lg"
+                        className="carte flex flex-col"
                     >
                         <div className="flex items-center">
                             <div className="p-2 bg-base-100 rounded-full">

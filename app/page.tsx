@@ -1,3 +1,4 @@
+import Bande from "@/components/Bande"
 import Competences from "@/components/Competences"
 import Distinctions from "@/components/Distinctions"
 import Experiences from "@/components/Experiences"
@@ -6,9 +7,12 @@ import Formation from "@/components/Formation"
 import Home from "@/components/Home"
 import Navbar from "@/components/Navbar"
 import Projects from "@/components/Projects"
+import { distinctions, formation } from "@/data"
 import { personneJsonLd } from "@/seo"
 
 // Page unique, entièrement rendue en HTML au moment du build.
+// Chaque bande alterne entre les fonds « a » et « b » ; le pied de page
+// continue l'alternance.
 export default function Page() {
   return (
     <>
@@ -22,21 +26,34 @@ export default function Page() {
       <Navbar />
 
       <main id="contenu">
-        <div className="px-5 pb-5 md:px-[15%]">
+        <Bande fond="a">
           <Home />
-        </div>
+        </Bande>
 
-        <Competences />
+        <Bande fond="b">
+          <Competences />
+        </Bande>
 
-        <div className="p-5 md:px-[15%]">
-          <Experiences />
-          <Formation />
+        {/* Expériences et Formation côte à côte sur grand écran. */}
+        <Bande fond="a">
+          <div className={formation.length > 0 ? "grid gap-16 lg:grid-cols-2 lg:gap-10" : ""}>
+            <Experiences />
+            <Formation />
+          </div>
+        </Bande>
+
+        <Bande fond="b">
           <Projects />
-          <Distinctions />
-        </div>
+        </Bande>
+
+        {distinctions.length > 0 && (
+          <Bande fond="a">
+            <Distinctions />
+          </Bande>
+        )}
       </main>
 
-      <Footer />
+      <Footer fond={distinctions.length > 0 ? "b" : "a"} />
     </>
   )
 }

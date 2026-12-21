@@ -12,3 +12,33 @@ html {
         scroll-behavior: auto;
     }
 }
+
+/* Mise en page commune à toutes les sections (voir src/components/Bande.tsx). */
+@layer components {
+    /* Même largeur maximale, mêmes marges latérales partout. */
+    .conteneur {
+        @apply mx-auto w-full max-w-6xl px-5 md:px-8;
+    }
+
+    /* Même espacement vertical pour chaque bande. */
+    .bande {
+        @apply py-16 md:py-24;
+    }
+
+    /* Deux fonds en alternance ; les cartes prennent toujours le fond opposé. */
+    .bande-a {
+        @apply bg-base-100;
+    }
+    .bande-b {
+        @apply bg-base-300;
+    }
+    .carte {
+        @apply rounded-xl p-5 shadow-lg;
+    }
+    .bande-a .carte {
+        @apply bg-base-200;
+    }
+    .bande-b .carte {
+        @apply bg-base-100;
+    }
+}

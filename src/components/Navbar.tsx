@@ -14,8 +14,8 @@ const liensMenu: LienMenu[] = [
 
 const Navbar = () => {
     return (
-        <header className="px-5 pt-5 md:px-[15%]">
-            <div className="relative flex justify-between items-center p-4">
+        <header className="conteneur pt-5">
+            <div className="relative flex justify-between items-center py-4">
                 <a href="#"
                     className="flex items-center font-bold text-3xl lg:text-xl"
                 >

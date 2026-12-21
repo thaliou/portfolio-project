@@ -1,7 +1,8 @@
 import Title from "./Title"
+import Icon from "./Icon"
 import Picture from "./Picture"
 import { ExternalLink, Github, Video } from "lucide-react";
-import { projets, sections, type LienProjet } from "@/data"
+import { competences, projets, sections, type LienProjet, type Projet } from "@/data"
 
 const ICONES_LIENS = { demo: Video, site: ExternalLink, code: Github }
 
@@ -18,21 +19,44 @@ const BoutonLien = ({ lien, projet }: { lien: LienProjet; projet: string }) => {
     )
 }
 
+// Zone visuelle en haut de chaque carte, toujours au même format (16:9) :
+// la capture du projet si elle existe, sinon une vignette avec l'icône du
+// domaine principal (la même que dans la section Compétences).
+const Visuel = ({ projet }: { projet: Projet }) => {
+    if (projet.image) {
+        return (
+            <div className="aspect-video mb-4 overflow-hidden rounded-xl">
+                <Picture
+                    image={projet.image}
+                    alt={`Aperçu du projet ${projet.titre}`}
+                    sizes="(min-width: 1152px) 528px, (min-width: 768px) 46vw, 90vw"
+                    className="w-full h-full object-cover"
+                />
+            </div>
+        )
+    }
+    const domaine = projet.domaines[0]
+    const icone = competences.find((g) => g.domaine === domaine)?.icone ?? "code"
+    return (
+        // Décorative : le domaine est déjà écrit sous le titre de la carte.
+        <div aria-hidden="true"
+            className="aspect-video mb-4 rounded-xl bg-base-300 border border-base-content/10 flex flex-col items-center justify-center gap-3">
+            <Icon name={icone} className="w-14 h-14 text-accent" strokeWidth={1.5} />
+            <span className="text-sm text-base-content/70">{domaine}</span>
+        </div>
+    )
+}
+
 const Projects = () => {
     return (
-        <section className="mt-10" id="Projects" aria-labelledby="Projects-titre">
+        <section id="Projects" aria-labelledby="Projects-titre">
             <Title title={sections.projets.titre} id="Projects-titre" />
-            <ul className="grid md:grid-cols-2 gap-4">
+            {/* Les cartes d'une même rangée prennent la même hauteur (étirement
+                de la grille) ; les boutons restent alignés en bas. */}
+            <ul className="grid md:grid-cols-2 gap-6">
                 {projets.map((projet) => (
-                    <li key={projet.titre} className="bg-base-300 p-5 rounded-xl shadow-lg flex flex-col">
-                        {projet.image && (
-                            <Picture
-                                image={projet.image}
-                                alt={`Aperçu du projet ${projet.titre}`}
-                                sizes="(min-width: 768px) 35vw, 90vw"
-                                className="w-full rounded-xl h-56 object-cover mb-2"
-                            />
-                        )}
+                    <li key={projet.titre} className="carte flex flex-col">
+                        <Visuel projet={projet} />
                         <h3 className="mb-1 text-lg font-bold">
                             {projet.titre}
                         </h3>

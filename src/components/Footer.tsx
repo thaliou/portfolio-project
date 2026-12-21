@@ -1,10 +1,13 @@
 import { Container, Mail } from "lucide-react"
 import Icon from "./Icon"
+import { FONDS } from "./Bande"
 import { liens, profil } from "@/data"
 
-const Footer = () => {
+// fond : continue l'alternance des bandes de la page.
+const Footer = ({ fond }: { fond: "a" | "b" }) => {
     return (
-        <footer className="footer footer-center  p-10">
+        <footer className={FONDS[fond]}>
+          <div className="conteneur footer footer-center py-10">
             <aside>
 
                 <Container className="w-10 h-10" aria-hidden="true" />
@@ -34,6 +37,7 @@ const Footer = () => {
                     ))}
                 </ul>
             </nav>
+          </div>
         </footer>
     )
 }
