@@ -10,15 +10,27 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: site.titre,
   description: site.description,
-  alternates: { canonical: "/" },
+  authors: [{ name: `${profil.prenom} ${profil.nom}`, url: site.url }],
+  alternates: {
+    canonical: "/",
+    types: { "text/plain": [{ url: "/llms.txt", title: "Profil en texte brut (llms.txt)" }] },
+  },
   icons: { icon: "/favicon.png" },
   openGraph: {
     type: "profile",
     locale: "fr_FR",
     url: "/",
+    siteName: `${profil.prenom} ${profil.nom} – Portfolio`,
     title: site.titre,
     description: site.description,
+    firstName: profil.prenom,
+    lastName: profil.nom,
     images: [{ url: images[profil.photo].src, alt: profil.photoAlt }],
+  },
+  twitter: {
+    card: "summary",
+    title: site.titre,
+    description: site.description,
   },
 }
 

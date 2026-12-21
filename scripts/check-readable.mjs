@@ -17,9 +17,33 @@ const html = readFileSync(file, "utf8");
 const body = (html.match(/<body[^>]*>([\s\S]*)<\/body>/i)?.[1] ?? "")
   .replace(/<script[\s\S]*?<\/script>/gi, "")
   .replace(/<style[\s\S]*?<\/style>/gi, "");
-const text = body.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+const entites = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+const text = body
+  .replace(/<[^>]+>/g, " ")
+  // Décode les entités HTML (&amp; → &, &#x27; → ', …) pour comparer le texte affiché.
+  .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) =>
+    e[0] === "#" ? String.fromCodePoint(Number(e[1].toLowerCase() === "x" ? "0" + e.slice(1) : e.slice(1))) : (entites[e] ?? m),
+  )
+  .replace(/\s+/g, " ")
+  .trim();
 
-const expected = ["Aliou Thiam", "À propos", "Expériences", "Mes Projets"];
+const expected = [
+  // Nom et sections
+  "Aliou Thiam",
+  "Compétences",
+  "Expériences",
+  "Formation",
+  "Mes Projets",
+  "Distinctions",
+  // Les 4 domaines de recherche de stage
+  "Data & IA",
+  "Cloud / DevOps",
+  "Cybersécurité",
+  "Développement logiciel",
+  // Disponibilité
+  "stage de fin d'études",
+  "février-mars 2027",
+];
 const missing = expected.filter((s) => !text.toLowerCase().includes(s.toLowerCase()));
 
 console.log(`${file} : ${text.length} caractères de texte visible dans le <body>`);
