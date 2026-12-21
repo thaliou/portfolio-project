@@ -1,11 +1,15 @@
 interface TitleProps {
-    title : string
+  title: string
+  /** Identifiant référencé par aria-labelledby sur la <section>. */
+  id: string
 }
-const Title = ({title} : TitleProps) => {
+
+// Titre de section (h2) : le seul h1 de la page est dans Home.
+const Title = ({ title, id }: TitleProps) => {
   return (
-    <h1 className="uppercase font-bold mb-5 text-center text-3xl">
+    <h2 id={id} className="uppercase font-bold mb-5 text-center text-3xl">
       {title}
-    </h1>
+    </h2>
   )
 }
 

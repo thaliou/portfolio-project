@@ -30,8 +30,8 @@ concurrency:
   cancel-in-progress: true
 
 # Un workflow est composé de « jobs ». Chaque job tourne sur une machine
-# virtuelle neuve. Ici : 1) qualite (lint, types, build, lisibilité),
-# puis 2) lighthouse, qui réutilise le site construit par le premier job.
+# virtuelle neuve. Ici : 1) qualite (lint, types, build Next.js, lisibilité),
+# puis 2) lighthouse, qui réutilise le site statique (out/) du premier job.
 jobs:
   qualite:
     name: Lint, types et build
@@ -45,7 +45,8 @@ jobs:
       # 2. Installe Node.js 22 et active le cache npm : les paquets téléchargés
       #    sont gardés d'une exécution à l'autre (clé = package-lock.json),
       #    ce qui accélère l'installation. La version doit respecter le champ
-      #    « engines » de package.json (>=22).
+      #    « engines » de package.json (22.x), que Vercel utilise aussi :
+      #    la CI et la production tournent ainsi sur la même version.
       - name: Installer Node.js 22
         uses: actions/setup-node@v4
         with:
@@ -63,35 +64,41 @@ jobs:
         run: npm run lint
 
       # 5. Vérification des types TypeScript, sans générer de fichiers.
-      #    Une erreur de type (mauvais nom de prop, etc.) fait échouer la CI.
+      #    Une erreur de type (mauvais nom de prop, image inconnue dans
+      #    data.ts, etc.) fait échouer la CI. Le script génère d'abord la
+      #    liste des images (pretypecheck) et les types de Next.js.
       - name: Vérifier les types TypeScript
         run: npm run typecheck
 
-      # 6. Build de production : produit le site final dans le dossier dist/,
-      #    comme le fera Vercel.
+      # 6. Cache de Next.js : garde les résultats de compilation d'une
+      #    exécution à l'autre pour accélérer le build. La clé change quand
+      #    le lockfile ou le code change ; « restore-keys » permet de repartir
+      #    d'un cache proche plutôt que de zéro.
+      - name: Cache du build Next.js
+        uses: actions/cache@v4
+        with:
+          path: .next/cache
+          key: nextjs-${{ hashFiles('package-lock.json') }}-${{ hashFiles('app/**', 'src/**') }}
+          restore-keys: nextjs-${{ hashFiles('package-lock.json') }}-
+
+      # 7. Build de production : optimise les images puis produit le site
+      #    statique complet dans le dossier out/, comme le fera Vercel.
       - name: Build de production
         run: npm run build
 
-      # 7. Test « lisibilité » : le HTML généré contient-il du vrai texte
-      #    (nom, sections) ou seulement une <div id="root"> vide ?
-      #    ⚠️ ÉCHEC ATTENDU pour l'instant : le site est une application React
-      #    rendue côté navigateur, le texte n'existe qu'après exécution du
-      #    JavaScript. « continue-on-error: true » laisse la CI passer malgré
-      #    cet échec : l'étape est alors affichée comme réussie, mais le script
-      #    publie un avertissement visible dans le résumé de l'exécution
-      #    (section « Annotations »). À retirer une fois le site pré-rendu,
-      #    pour que ce test devienne bloquant.
-      - name: Test de lisibilité du HTML (non bloquant)
-        continue-on-error: true
-        run: node scripts/check-readable.mjs dist/index.html
+      # 8. Test « lisibilité » : le HTML généré contient-il du vrai texte
+      #    (nom, sections) et pas seulement une <div> vide ? Depuis le passage
+      #    à Next.js (pré-rendu au build), il doit passer : il est bloquant.
+      - name: Test de lisibilité du HTML
+        run: npm run test:lisibilite
 
-      # 8. Sauvegarde le dossier dist/ comme « artefact » pour que le job
+      # 9. Sauvegarde le dossier out/ comme « artefact » pour que le job
       #    lighthouse puisse le réutiliser sans refaire le build.
       - name: Conserver le site construit
         uses: actions/upload-artifact@v4
         with:
-          name: dist
-          path: dist
+          name: site
+          path: out
           retention-days: 7
 
   lighthouse:
@@ -112,17 +119,18 @@ jobs:
         with:
           node-version: 22
 
-      # 3. Récupère le dossier dist/ produit par le job « qualite ».
+      # 3. Récupère le dossier out/ produit par le job « qualite ».
       - name: Récupérer le site construit
         uses: actions/download-artifact@v4
         with:
-          name: dist
-          path: dist
+          name: site
+          path: out
 
-      # 4. Lance Lighthouse (3 passages, moyenne) sur le site servi localement
-      #    et mesure performance, accessibilité et SEO.
-      #    Les seuils (0,9) sont dans lighthouserc.json, en « warn » : un score
-      #    plus bas affiche un avertissement mais ne bloque pas la CI.
+      # 4. Lance Lighthouse 3 fois sur la page d'accueil servie localement et
+      #    mesure performance, accessibilité et SEO. On retient le passage
+      #    médian, pour ne pas dépendre d'un passage exceptionnellement bon
+      #    ou mauvais. Les seuils (0,9) sont dans lighthouserc.json, en
+      #    « error » : un score plus bas fait échouer la CI.
       - name: Audit Lighthouse CI
         run: npx --yes @lhci/cli@0.18.x autorun
 
