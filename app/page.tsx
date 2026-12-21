@@ -10,9 +10,22 @@ import Projects from "@/components/Projects"
 import { distinctions, formation } from "@/data"
 import { personneJsonLd } from "@/seo"
 
+// Sections de la page, dans l'ordre, chacune dans sa propre bande. Une
+// section vide (formation, distinctions) est retirée de la liste.
+const SECTIONS = [
+  { cle: "accueil", Composant: Home },
+  { cle: "competences", Composant: Competences },
+  { cle: "experiences", Composant: Experiences },
+  ...(formation.length > 0 ? [{ cle: "formation", Composant: Formation }] : []),
+  { cle: "projets", Composant: Projects },
+  ...(distinctions.length > 0 ? [{ cle: "distinctions", Composant: Distinctions }] : []),
+]
+
+// Les fonds alternent une bande sur deux, quelles que soient les sections
+// affichées ; le pied de page continue l'alternance.
+const fond = (index: number) => (index % 2 === 0 ? "a" : "b")
+
 // Page unique, entièrement rendue en HTML au moment du build.
-// Chaque bande alterne entre les fonds « a » et « b » ; le pied de page
-// continue l'alternance.
 export default function Page() {
   return (
     <>
@@ -26,34 +39,14 @@ export default function Page() {
       <Navbar />
 
       <main id="contenu">
-        <Bande fond="a">
-          <Home />
-        </Bande>
-
-        <Bande fond="b">
-          <Competences />
-        </Bande>
-
-        {/* Expériences et Formation côte à côte sur grand écran. */}
-        <Bande fond="a">
-          <div className={formation.length > 0 ? "grid gap-16 lg:grid-cols-2 lg:gap-10" : ""}>
-            <Experiences />
-            <Formation />
-          </div>
-        </Bande>
-
-        <Bande fond="b">
-          <Projects />
-        </Bande>
-
-        {distinctions.length > 0 && (
-          <Bande fond="a">
-            <Distinctions />
+        {SECTIONS.map(({ cle, Composant }, index) => (
+          <Bande key={cle} fond={fond(index)}>
+            <Composant />
           </Bande>
-        )}
+        ))}
       </main>
 
-      <Footer fond={distinctions.length > 0 ? "b" : "a"} />
+      <Footer fond={fond(SECTIONS.length)} />
     </>
   )
 }

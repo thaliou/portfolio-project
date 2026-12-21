@@ -16,13 +16,10 @@ const Competences = () => {
                             <h3 className="text-xl font-bold">{groupe.domaine}</h3>
                         </div>
                         <p className="text-sm mb-3">{groupe.resume}</p>
-                        <ul aria-label={`Compétences ${groupe.domaine}`} className="flex flex-wrap gap-2">
-                            {groupe.competences.map((competence) => (
-                                <li key={competence} className="badge badge-outline badge-accent h-auto py-1">
-                                    {competence}
-                                </li>
-                            ))}
-                        </ul>
+                        {/* Mots-clés en texte simple, séparés par « · ». */}
+                        <p className="text-sm text-base-content/70">
+                            {groupe.competences.join(" · ")}
+                        </p>
                     </li>
                 ))}
             </ul>
