@@ -1,0 +1,138 @@
+# Intégration continue (CI) du portfolio.
+#
+# Ce workflow VÉRIFIE le code ; il ne DÉPLOIE rien. Le déploiement est fait
+# par Vercel lui-même grâce à l'intégration Git :
+#   - chaque pull request reçoit une URL d'aperçu Vercel,
+#   - chaque push sur main part en production.
+# Ajouter un déploiement ici créerait des déploiements en double.
+
+# Nom affiché dans l'onglet « Actions » de GitHub et dans le badge du README.
+name: CI
+
+# Quand le workflow se lance :
+on:
+  # à chaque push sur main (par exemple au merge d'une pull request)...
+  push:
+    branches: [main]
+  # ...et à chaque pull request qui vise main (ouverture et nouveaux commits).
+  pull_request:
+    branches: [main]
+
+# Droits minimum du jeton GITHUB_TOKEN fourni au workflow : lecture seule du
+# code. Bonne pratique de sécurité, rien ici n'a besoin d'écrire.
+permissions:
+  contents: read
+
+# Si on pousse un nouveau commit alors qu'une exécution précédente sur la même
+# branche tourne encore, on annule l'ancienne : seul le dernier état compte.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Un workflow est composé de « jobs ». Chaque job tourne sur une machine
+# virtuelle neuve. Ici : 1) qualite (lint, types, build, lisibilité),
+# puis 2) lighthouse, qui réutilise le site construit par le premier job.
+jobs:
+  qualite:
+    name: Lint, types et build
+    # Machine virtuelle Linux fournie gratuitement par GitHub.
+    runs-on: ubuntu-latest
+    steps:
+      # 1. Récupère le code du dépôt sur la machine virtuelle.
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      # 2. Installe Node.js 22 et active le cache npm : les paquets téléchargés
+      #    sont gardés d'une exécution à l'autre (clé = package-lock.json),
+      #    ce qui accélère l'installation. La version doit respecter le champ
+      #    « engines » de package.json (>=22).
+      - name: Installer Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # 3. Installe les dépendances EXACTEMENT comme dans package-lock.json.
+      #    « npm ci » échoue si package.json et le lockfile ne concordent pas :
+      #    c'est voulu, la CI doit reproduire fidèlement l'installation.
+      - name: Installer les dépendances
+        run: npm ci
+
+      # 4. ESLint : repère les erreurs et les mauvaises pratiques dans le code.
+      - name: Lint (ESLint)
+        run: npm run lint
+
+      # 5. Vérification des types TypeScript, sans générer de fichiers.
+      #    Une erreur de type (mauvais nom de prop, etc.) fait échouer la CI.
+      - name: Vérifier les types TypeScript
+        run: npm run typecheck
+
+      # 6. Build de production : produit le site final dans le dossier dist/,
+      #    comme le fera Vercel.
+      - name: Build de production
+        run: npm run build
+
+      # 7. Test « lisibilité » : le HTML généré contient-il du vrai texte
+      #    (nom, sections) ou seulement une <div id="root"> vide ?
+      #    ⚠️ ÉCHEC ATTENDU pour l'instant : le site est une application React
+      #    rendue côté navigateur, le texte n'existe qu'après exécution du
+      #    JavaScript. « continue-on-error: true » laisse la CI passer malgré
+      #    cet échec : l'étape est alors affichée comme réussie, mais le script
+      #    publie un avertissement visible dans le résumé de l'exécution
+      #    (section « Annotations »). À retirer une fois le site pré-rendu,
+      #    pour que ce test devienne bloquant.
+      - name: Test de lisibilité du HTML (non bloquant)
+        continue-on-error: true
+        run: node scripts/check-readable.mjs dist/index.html
+
+      # 8. Sauvegarde le dossier dist/ comme « artefact » pour que le job
+      #    lighthouse puisse le réutiliser sans refaire le build.
+      - name: Conserver le site construit
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 7
+
+  lighthouse:
+    name: Audit Lighthouse
+    # Ne démarre que si le job « qualite » a réussi.
+    needs: qualite
+    runs-on: ubuntu-latest
+    steps:
+      # 1. Récupère le code (pour lire lighthouserc.json).
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      # 2. Même version de Node que le job « qualite » (Lighthouse CI, via
+      #    @lhci/cli 0.18, exige d'ailleurs Node 22 au minimum). Pas de cache
+      #    npm : on n'installe pas les dépendances du projet ici.
+      - name: Installer Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # 3. Récupère le dossier dist/ produit par le job « qualite ».
+      - name: Récupérer le site construit
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      # 4. Lance Lighthouse (3 passages, moyenne) sur le site servi localement
+      #    et mesure performance, accessibilité et SEO.
+      #    Les seuils (0,9) sont dans lighthouserc.json, en « warn » : un score
+      #    plus bas affiche un avertissement mais ne bloque pas la CI.
+      - name: Audit Lighthouse CI
+        run: npx --yes @lhci/cli@0.18.x autorun
+
+      # 5. Publie les rapports HTML de Lighthouse en artefact, téléchargeables
+      #    depuis la page de l'exécution (section « Artifacts »).
+      #    « if: always() » : on publie le rapport même si l'audit a échoué.
+      - name: Publier le rapport Lighthouse
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-lighthouse
+          path: lhci-rapport
+          retention-days: 14

@@ -1,0 +1,21 @@
+# Dependabot ouvre automatiquement des pull requests pour mettre à jour les
+# dépendances. Chaque PR passe par la CI avant d'être fusionnée.
+version: 2
+updates:
+  # Paquets npm (package.json / package-lock.json à la racine du dépôt).
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # Regroupe les mises à jour mineures et correctives en une seule PR par
+    # semaine, pour limiter le nombre de PR. Les versions majeures (qui
+    # peuvent casser le code) arrivent chacune dans leur propre PR.
+    groups:
+      npm-mineures:
+        update-types: [minor, patch]
+
+  # Actions utilisées dans .github/workflows (actions/checkout, etc.).
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

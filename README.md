@@ -1,5 +1,7 @@
 # Portfolio
 
+[![CI](https://github.com/thaliou/portfolio-project/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/thaliou/portfolio-project/actions/workflows/ci.yml)
+
 ❤️ SOUTIENS-MOI POUR DES TUTOS DE QUALITÉ (Seulement 2 €/mois) :  https://fr.tipeee.com/faizdev/
 
 Pour un guide pas à pas, consultez la vidéo complète du tutoriel sur YouTube :
