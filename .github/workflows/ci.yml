@@ -47,7 +47,7 @@ jobs:
       #    ce qui accélère l'installation. La version doit respecter le champ
       #    « engines » de package.json (>=22).
       - name: Installer Node.js 22
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -108,7 +108,7 @@ jobs:
       #    @lhci/cli 0.18, exige d'ailleurs Node 22 au minimum). Pas de cache
       #    npm : on n'installe pas les dépendances du projet ici.
       - name: Installer Node.js 22
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
 
