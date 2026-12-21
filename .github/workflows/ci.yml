@@ -77,8 +77,10 @@ jobs:
       #    ⚠️ ÉCHEC ATTENDU pour l'instant : le site est une application React
       #    rendue côté navigateur, le texte n'existe qu'après exécution du
       #    JavaScript. « continue-on-error: true » laisse la CI passer malgré
-      #    cet échec (l'étape apparaît en orange). À retirer une fois le site
-      #    pré-rendu, pour que ce test devienne bloquant.
+      #    cet échec : l'étape est alors affichée comme réussie, mais le script
+      #    publie un avertissement visible dans le résumé de l'exécution
+      #    (section « Annotations »). À retirer une fois le site pré-rendu,
+      #    pour que ce test devienne bloquant.
       - name: Test de lisibilité du HTML (non bloquant)
         continue-on-error: true
         run: node scripts/check-readable.mjs dist/index.html

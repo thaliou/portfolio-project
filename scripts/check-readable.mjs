@@ -26,6 +26,11 @@ console.log(`${file} : ${text.length} caractères de texte visible dans le <body
 if (missing.length > 0) {
   console.error(`Échec : texte introuvable dans le HTML généré → ${missing.join(", ")}`);
   console.error("Le contenu n'apparaît qu'après exécution du JavaScript (site non pré-rendu).");
+  // Dans GitHub Actions, cette ligne spéciale crée une annotation visible dans
+  // le résumé de l'exécution, même quand l'étape est en continue-on-error.
+  if (process.env.GITHUB_ACTIONS) {
+    console.log(`::warning title=Test de lisibilité::HTML sans contenu texte (manque : ${missing.join(", ")})`);
+  }
   process.exit(1);
 }
 console.log("OK : le nom et les sections sont présents dans le HTML statique.");
