@@ -88,7 +88,7 @@ jobs:
       # 8. Sauvegarde le dossier dist/ comme « artefact » pour que le job
       #    lighthouse puisse le réutiliser sans refaire le build.
       - name: Conserver le site construit
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: dist
           path: dist
@@ -131,7 +131,7 @@ jobs:
       #    « if: always() » : on publie le rapport même si l'audit a échoué.
       - name: Publier le rapport Lighthouse
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: rapport-lighthouse
           path: lhci-rapport
