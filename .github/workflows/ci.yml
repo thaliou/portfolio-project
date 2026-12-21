@@ -40,7 +40,7 @@ jobs:
     steps:
       # 1. Récupère le code du dépôt sur la machine virtuelle.
       - name: Récupérer le code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # 2. Installe Node.js 22 et active le cache npm : les paquets téléchargés
       #    sont gardés d'une exécution à l'autre (clé = package-lock.json),
@@ -102,7 +102,7 @@ jobs:
     steps:
       # 1. Récupère le code (pour lire lighthouserc.json).
       - name: Récupérer le code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # 2. Même version de Node que le job « qualite » (Lighthouse CI, via
       #    @lhci/cli 0.18, exige d'ailleurs Node 22 au minimum). Pas de cache
