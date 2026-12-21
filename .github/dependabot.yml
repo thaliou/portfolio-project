@@ -13,6 +13,15 @@ updates:
     groups:
       npm-mineures:
         update-types: [minor, patch]
+    # Versions majeures à ne pas proposer : elles demandent une migration
+    # manuelle. daisyUI 5 exige Tailwind CSS 4 (le projet est en Tailwind 3) :
+    # avec Tailwind 3, le thème dracula disparaît sans erreur de build.
+    # À retirer le jour où le projet passe à Tailwind 4.
+    ignore:
+      - dependency-name: daisyui
+        update-types: ["version-update:semver-major"]
+      - dependency-name: tailwindcss
+        update-types: ["version-update:semver-major"]
 
   # Actions utilisées dans .github/workflows (actions/checkout, etc.).
   - package-ecosystem: github-actions
