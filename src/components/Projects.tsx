@@ -2,9 +2,9 @@ import Title from "./Title"
 
 import img1 from '../assets/projects/projet1.png';
 import img2 from '../assets/projects/chatbot.png';
-import img3 from '../assets/projects/caditex.png';
 import img4 from '../assets/projects/travel_platform.png';
 import img5 from '../assets/projects/vpn_ipsec.png';
+import img6 from '../assets/projects/image.png';
 import { Github, Video } from "lucide-react";
 
 
@@ -23,18 +23,18 @@ const projects = [
         title: 'Assistant Chatbot SSD',
         description: 'Développement d\'un agent conversationnel intelligent. Logique personnalisée pour le traitement des requêtes et interface utilisateur moderne.',
         technologies: ['JavaScript', 'React', 'CSS'],
-        demoLink: '',
+        demoLink: 'https://chatbot.aliou-thiam.info',
         repoLink: 'https://github.com/thaliou/chatbot-project-ssd',
         image: img2,
     },
     {
         id: 3,
-        title: 'CadiTex',
-        description: 'Application mobile de cahier de textes numérique destinée aux étudiants et enseignants pour faciliter le suivi pédagogique.',
-        technologies: ['Mobile', 'Android/iOS', 'Firebase'],
-        demoLink: '',
-        repoLink: '#',
-        image: img3,
+        title: 'Typing Game Athiam',
+        description: 'Un jeu de dactylographie interactif conçu pour améliorer la vitesse et la précision de frappe. Développé avec une logique pure en JavaScript pour une performance optimale.',
+        technologies: ['HTML5', 'CSS3', 'JavaScript'],
+        demoLink: 'https://typing-game.aliou-thiam.info',
+        repoLink: 'https://github.com/thaliou/typing-game',
+        image: img6,
     },
     {
         id: 4,
