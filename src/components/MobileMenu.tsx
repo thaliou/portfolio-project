@@ -28,7 +28,7 @@ const MobileMenu = ({ liens }: { liens: LienMenu[] }) => {
   }, [ouvert])
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         ref={bouton}
         type="button"

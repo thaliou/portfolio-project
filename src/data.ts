@@ -3,14 +3,18 @@
 //
 // Tout le texte, les liens et les images du site sont ici. Pour mettre le site
 // à jour, modifie ce fichier uniquement : les composants s'adaptent seuls.
+// Ce même contenu alimente aussi /llms.txt, les données structurées (JSON-LD)
+// lues par Google et le sitemap : tout reste cohérent automatiquement.
 //
 // - Images : chemin relatif à src/assets/ (ex. "projects/chatbot.png").
 //   Une nouvelle image déposée dans src/assets/ est optimisée automatiquement
 //   au prochain `npm run dev` ou `npm run build` ; son nom devient alors
 //   accepté ici (TypeScript signale une faute de frappe).
 // - Icônes : un des noms listés dans `IconName` ci-dessous.
-// - Une section dont la liste est vide (formation, distinctions) n'est pas
-//   affichée, et son lien disparaît du menu.
+// - Une section dont la liste est vide n'est pas affichée, et son lien
+//   disparaît du menu.
+// - Les commentaires « À COMPLÉTER » signalent une information manquante :
+//   rien n'est inventé à la place.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import type { ImageKey } from "@/generated/images";
@@ -23,15 +27,26 @@ export type IconName =
   | "globe"
   | "graduation-cap"
   | "award"
+  | "bot"
+  | "radio-tower"
+  | "database"
+  | "cloud"
   | "linkedin"
   | "github";
 
+/** Domaines visés : servent à regrouper les compétences et étiqueter les projets. */
+export type Domaine =
+  | "Data & IA"
+  | "Cloud / DevOps"
+  | "Cybersécurité & réseaux"
+  | "Développement logiciel";
+
 export interface Site {
-  /** Adresse publique du site, utilisée pour les liens de partage. */
+  /** Adresse publique du site, utilisée pour les liens de partage et le sitemap. */
   url: string;
   /** Titre de l'onglet et des aperçus de partage. */
   titre: string;
-  /** Résumé affiché par les moteurs de recherche (150 à 160 caractères). */
+  /** Résumé affiché par les moteurs de recherche. */
   description: string;
 }
 
@@ -39,10 +54,23 @@ export interface Profil {
   prenom: string;
   nom: string;
   salutation: string;
-  /** Chaque élément est affiché sur sa propre ligne. */
-  accroche: string[];
+  /** Titre affiché sous le nom. */
+  titre: string;
+  /** Intitulé court du poste/statut (données structurées pour Google). */
+  intitule: string;
+  presentation: string;
+  recherche: {
+    type: string;
+    duree: string;
+    debut: string;
+    domaines: string[];
+  };
+  localisation: { ville: string; pays: string; codePays: string };
+  langues: { langue: string; niveau: string; code: string }[];
   email: string;
   telephone: { affiche: string; international: string };
+  /** Chemin du CV dans public/ (ex. "/cv-aliou-thiam.pdf") ; vide = pas de bouton ni de lien vers le CV. */
+  cv: string;
   photo: ImageKey;
   photoAlt: string;
 }
@@ -53,15 +81,13 @@ export interface Lien {
   icone: IconName;
 }
 
-export interface CarteAPropos {
-  titre: string;
-  description: string;
+export interface GroupeCompetences {
+  domaine: Domaine;
   icone: IconName;
-}
-
-export interface Competence {
-  nom: string;
-  image: ImageKey;
+  /** Une phrase qui relie ces compétences à des réalisations concrètes. */
+  resume: string;
+  /** Mots-clés, tels qu'ils apparaissent dans les offres de stage. */
+  competences: string[];
 }
 
 export interface Experience {
@@ -74,186 +100,364 @@ export interface Experience {
 
 export interface Formation {
   diplome: string;
+  option?: string;
   etablissement: string;
   periode: string;
-  description?: string;
+  /** Ex. « En cours (4e année) », « Mention Bien ». */
+  details?: string;
+}
+
+export interface LienProjet {
+  type: "demo" | "site" | "code";
+  /** Texte visible du bouton. */
+  label: string;
+  url: string;
 }
 
 export interface Projet {
   titre: string;
-  description: string;
+  domaines: Domaine[];
+  contexte?: string;
+  role?: string;
   technologies: string[];
-  image: ImageKey;
-  /** Lien vers la démo en ligne ; absent = « Démo indisponible ». */
-  demo?: string;
-  /** Lien vers le code source ; absent = « Code bientôt disponible ». */
-  code?: string;
+  resultat?: string;
+  /** Résumé libre, pour un projet sans contexte/rôle/résultat détaillés. */
+  description?: string;
+  image?: ImageKey;
+  /** Aucun lien = aucun bouton. */
+  liens?: LienProjet[];
+  /** Mention affichée à la place des liens, ex. code non public. */
+  note?: string;
 }
 
 export interface Distinction {
+  /** « prix » : récompense obtenue ; « événement » : participation. */
+  type: "prix" | "événement";
   titre: string;
-  organisme?: string;
-  annee: string;
+  date: string;
+  lieu?: string;
   description?: string;
+  icone: IconName;
 }
 
 /** Titres des sections et libellés du menu. */
 export const sections = {
   accueil: { menu: "Accueil" },
-  aPropos: { menu: "À propos", titre: "À propos" },
-  experiences: { menu: "Mes expériences", titre: "Expériences" },
+  competences: { menu: "Compétences", titre: "Compétences" },
+  experiences: { menu: "Expériences", titre: "Expériences" },
   formation: { menu: "Formation", titre: "Formation" },
-  projets: { menu: "Mes projets", titre: "Mes Projets" },
-  distinctions: { menu: "Distinctions", titre: "Distinctions" },
+  projets: { menu: "Projets", titre: "Mes Projets" },
+  distinctions: { menu: "Distinctions", titre: "Distinctions et événements" },
 };
 
 export const site: Site = {
   url: "https://aliou-thiam.info",
-  titre: "Aliou Thiam | Portfolio",
+  titre: "Aliou Thiam | Élève-ingénieur Systèmes d'Information et Données",
   description:
-    "Portfolio d'Aliou Thiam, élève-ingénieur en informatique : réseaux, sécurité et développement. Expériences, compétences et projets.",
+    "Élève-ingénieur SID à Polytech Diamniadio – UAM, en recherche d'un stage de fin d'études de 6 mois dès février-mars 2027 : Data & IA, Cloud / DevOps, cybersécurité, développement.",
 };
 
 export const profil: Profil = {
   prenom: "Aliou",
   nom: "Thiam",
-  salutation: "Bonjour ,",
-  accroche: [
-    "Élève-Ingénieur en Informatique | Stagiaire Technicien & Développeur",
-    "Actuellement chez Interprest SARL, je mobilise mes compétences",
-    "en réseaux, sécurité et développement pour bâtir des solutions robustes.",
-    "Passionné par l'administration systèmes et les infrastructures sécurisées.",
+  salutation: "Bonjour,",
+  titre:
+    "Élève-ingénieur en 4e année – Informatique, option Systèmes d'Information et Données (SID), Polytech Diamniadio – UAM",
+  intitule: "Élève-ingénieur en informatique, option Systèmes d'Information et Données",
+  presentation:
+    "Élève-ingénieur en Systèmes d'Information et Données à Polytech Diamniadio, je travaille sur toute la chaîne : données et IA, développement, déploiement cloud et sécurité. Je recherche un stage de fin d'études de 6 mois, à partir de février-mars 2027, dans l'un de ces domaines.",
+  recherche: {
+    type: "Stage de fin d'études",
+    duree: "6 mois",
+    debut: "février-mars 2027",
+    domaines: ["Data & IA", "Cloud / DevOps", "Cybersécurité", "Développement logiciel"],
+  },
+  // Source : CV (avril 2026).
+  localisation: { ville: "Diamniadio", pays: "Sénégal", codePays: "SN" },
+  // Source : CV (avril 2026).
+  langues: [
+    { langue: "Français", niveau: "très bon niveau", code: "fr" },
+    { langue: "Anglais", niveau: "bon niveau", code: "en" },
+    { langue: "Wolof", niveau: "langue maternelle", code: "wo" },
   ],
   email: "thiam.aliou@uam.edu.sn",
   telephone: { affiche: "+221 70 867 67 63", international: "+221708676763" },
+  cv: "", // À COMPLÉTER : remettre le CV à jour, le déposer dans public/ et indiquer son chemin ici.
   photo: "img.jpeg",
   photoAlt: "Portrait d'Aliou Thiam",
 };
 
 export const liens: Lien[] = [
-  { label: "LinkedIn", url: "https://www.linkedin.com/in/aliou-thiam-223570319", icone: "linkedin" },
   { label: "GitHub", url: "https://github.com/thaliou", icone: "github" },
+  { label: "LinkedIn", url: "https://www.linkedin.com/in/aliou-thiam-223570319", icone: "linkedin" },
 ];
 
-export const aPropos: CarteAPropos[] = [
+// Chaque compétence listée ici s'appuie sur un projet, une expérience ou le CV.
+export const competences: GroupeCompetences[] = [
   {
-    titre: "Administration & Sécurité Réseau",
-    description:
-      "Déploiement de services (DNS, DHCP, Mail, Samba), GNS3, et sécurisation des infrastructures (SSH, FTPS, TLS).",
-    icone: "server",
+    domaine: "Data & IA",
+    icone: "database",
+    resume:
+      "Option Systèmes d'Information et Données : modélisation et bases de données SQL et NoSQL, Python, participation à l'AI Agents Challenge (Innovation Days ATSA–ASECNA 2026).",
+    competences: [
+      "Python",
+      "SQL",
+      "SQL Server",
+      "MySQL",
+      "MongoDB (NoSQL)",
+      "Modélisation de données (PowerAMC)",
+      "Analyse des besoins",
+      "Jupyter",
+      "Anaconda",
+      "Google Colab",
+      // À COMPLÉTER : bibliothèques et outils data/IA réellement pratiqués
+      // (ex. pandas, scikit-learn, Power BI, LLM / agents IA…).
+    ],
   },
   {
-    titre: "Développement Logiciel",
-    description:
-      "Développement d'applications avec Java, Python, PHP (CRUD), Bash, et intégrations web modernes.",
-    icone: "code",
+    domaine: "Cloud / DevOps",
+    icone: "cloud",
+    resume:
+      "Chaîne GitOps complète sur Kubernetes : déploiement automatique depuis Git avec ArgoCD et Tekton, règles de conformité appliquées au cluster avec OPA Gatekeeper.",
+    competences: [
+      "Kubernetes",
+      "GitOps",
+      "ArgoCD",
+      "CI/CD",
+      "Tekton",
+      "OPA Gatekeeper (policy as code)",
+      "Git / GitHub",
+      "Linux",
+      "WSL2",
+      "Virtualisation (VirtualBox, VMware)",
+      // À COMPLÉTER : Docker, cloud public (AWS, Azure, GCP), Terraform…
+      // seulement s'ils ont été pratiqués.
+    ],
   },
   {
-    titre: "Modélisation & Bases de Données",
-    description:
-      "Analyse des besoins, modélisation avec PowerAMC, et gestion de bases de données SQL Server / MySQL.",
+    domaine: "Cybersécurité & réseaux",
     icone: "shield-check",
+    resume:
+      "Infrastructure Linux multi-serveurs sécurisée (PKI, LDAP, Kerberos, 802.1X, supervision Zabbix) et déploiement d'un réseau 5G autonome (cœur 5G, RAN, UE virtuels).",
+    competences: [
+      "Sécurité réseau",
+      "PKI / certificats TLS",
+      "LDAP",
+      "Kerberos",
+      "802.1X",
+      "Supervision (Zabbix, SNMP)",
+      "Administration Linux (DNS, DHCP, messagerie, partage de fichiers)",
+      "SSH, FTPS, TLS",
+      "VPN IPsec",
+      "Wireshark",
+      "GNS3",
+      "Packet Tracer",
+      "5G (cœur de réseau, RAN gNodeB, UE virtuels)",
+    ],
   },
-];
-
-export const competences: Competence[] = [
-  { nom: "HTML/CSS", image: "techno/html.png" },
-  { nom: "JavaScript", image: "techno/js.png" },
-  { nom: "React", image: "techno/react.png" },
-  { nom: "Linux / SysAdmin", image: "techno/linux_sys_admin.jpg" },
-  { nom: "Sécurité / Réseaux", image: "techno/securite_reseaux.jpg" },
-  { nom: "Java / Python / Bash", image: "techno/java_python_bash.jpg" },
-  { nom: "PHP / MySQL", image: "techno/php_mysql.jpg" },
-  { nom: "PowerAMC / Modélisation", image: "techno/PowerAmc.png" },
-  { nom: "GNS3 / Simulation", image: "techno/gns3.jpg" },
+  {
+    domaine: "Développement logiciel",
+    icone: "code",
+    resume:
+      "Plateforme MERN développée de bout en bout pendant le stage de fin de Licence, avec un circuit de validation multi-rôles, et outils internes en entreprise.",
+    competences: [
+      "JavaScript",
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "MERN",
+      "Java",
+      "Python",
+      "PHP",
+      "Bash",
+      "HTML / CSS",
+      "Documentation technique",
+    ],
+  },
 ];
 
 export const experiences: Experience[] = [
   {
-    poste: "Stagiaire Technicien & Développeur",
+    poste: "Stagiaire technicien informatique & développeur",
     entreprise: "Interprest SARL",
-    periode: "Mars 2025 - Présent",
+    periode: "Mars 2026 – mai 2026",
     missions: [
-      "Maintenance préventive et curative du parc informatique.",
-      "Support et assistance technique aux utilisateurs.",
-      "Administration des infrastructures réseaux.",
-      "Développement de solutions logicielles internes.",
+      "Maintenance du parc informatique.",
+      "Support utilisateurs.",
+      "Supervision du réseau.",
+      "Développement d'outils internes pour optimiser les processus métiers.",
     ],
     icone: "server",
   },
   {
-    poste: "Stagiaire Développeur (Fin de Licence)",
-    entreprise: "Projet Académique",
-    periode: "Décembre 2025 - Mars 2026",
+    poste: "Stage de fin de Licence – Développeur logiciel",
+    entreprise: "UAM",
+    periode: "Décembre 2025 – février 2026",
     missions: [
-      "Développement d'une plateforme de gestion des voyages d'études.",
-      "Modélisation de base de données avec PowerAMC.",
-      "Analyse des besoins fonctionnels et techniques.",
+      "Plateforme MERN de gestion des voyages d'études des enseignants-chercheurs.",
+      "Circuit de validation multi-rôles : enseignant, commission, comptabilité, rectorat, admin.",
+      "Analyse des besoins et modélisation de la base de données (PowerAMC).",
+      "Développement de bout en bout et documentation technique.",
     ],
-    icone: "globe",
-  },
-  {
-    poste: "Projet Services Réseaux",
-    entreprise: "Polytech Diamniadio / UAM",
-    periode: "2023 - 2024",
-    missions: [
-      "Déploiement de services : Samba, DNS, DHCP, FTP, iRedMail, Asterisk.",
-      "Développement d'un système web de gestion CRUD (PHP/MySQL).",
-      "Sécurisation avancée : SSH par clés, FTPS, TLS, sauvegardes TFTP.",
-    ],
-    icone: "shield",
+    icone: "code",
   },
 ];
 
-// À compléter : la section s'affichera dès qu'il y aura au moins une entrée.
-// Exemple :
-// { diplome: "Licence en Informatique", etablissement: "UAM", periode: "2022 - 2025" },
-export const formation: Formation[] = [];
-
-export const projets: Projet[] = [
+export const formation: Formation[] = [
   {
-    titre: "Infrastructure Réseau Sécurisée",
-    description:
-      "Mise en place d'une architecture complète avec services (Samba, DNS, DHCP, iRedMail, Asterisk). Inclut un système web de gestion (CRUD PHP/MySQL) et une sécurisation avancée (SSH par clés, FTPS, TLS, sauvegardes TFTP).",
-    technologies: ["Linux/Debian", "Networking", "Security", "PHP/MySQL"],
-    image: "projects/projet1.png",
-    code: "https://github.com/thaliou/projet-reseau-securise",
+    diplome: "Cycle ingénieur en Informatique",
+    option: "Systèmes d'Information et Données (SID)",
+    etablissement: "Polytech Diamniadio – UAM",
+    periode: "Juin 2026 – 2028",
+    details: "En cours (4e année)",
   },
   {
-    titre: "Assistant Chatbot SSD",
-    description:
-      "Développement d'un agent conversationnel intelligent. Logique personnalisée pour le traitement des requêtes et interface utilisateur moderne.",
-    technologies: ["JavaScript", "React", "CSS"],
-    image: "projects/chatbot.png",
-    demo: "https://chatbot.aliou-thiam.info",
-    code: "https://github.com/thaliou/chatbot-project-ssd",
+    diplome: "Licence en Systèmes Électroniques, Informatiques et de Télécommunications (SEIT)",
+    option: "Ingénierie Informatique",
+    etablissement: "Polytech Diamniadio – UAM",
+    periode: "Mai 2023 – mai 2026",
+    details: "Mention Bien",
+  },
+];
+
+// Projets, du plus marquant au plus ancien. Pour ajouter un projet (par exemple
+// en Data & IA), copier ce modèle en tête de liste :
+//
+// {
+//   titre: "Nom du projet",
+//   domaines: ["Data & IA"],
+//   contexte: "Cadre du projet (cours, stage, hackathon…) et date.",
+//   role: "Ce que j'ai fait personnellement.",
+//   technologies: ["Python", "…"],
+//   resultat: "Un résultat concret et vérifiable.",
+//   image: "projects/mon-projet.png",          // facultatif
+//   liens: [{ type: "code", label: "GitHub", url: "https://github.com/…" }],
+// },
+export const projets: Projet[] = [
+  {
+    titre: "My Way – Orientation sur campus via un réseau 5G autonome",
+    domaines: ["Cybersécurité & réseaux", "Développement logiciel"],
+    contexte:
+      "Hackathon Urban Digital Services, DIGITAfrica Summer School (octobre 2026). Un nouvel arrivant scanne un QR code, se connecte au réseau 5G local, choisit un lieu sans rien taper et reçoit un itinéraire avec une photo du bâtiment, sans internet.",
+    role:
+      "Partie technique en équipe (déploiement du réseau et de l'application) et présentation technique devant le jury.",
+    technologies: [
+      "Cœur 5G",
+      "RAN",
+      "UE virtuel",
+      "Linux",
+      "Point d'accès Wi-Fi",
+      "Application web",
+      "Évolution en React + Spring Boot",
+    ],
+    resultat: "1er prix du hackathon ; projet poursuivi au-delà de l'événement.",
+    // À COMPLÉTER : lien GitHub https://github.com/thaliou/campus-guide-5g
+    // quand le dépôt sera public ; capture d'écran (image).
+  },
+  {
+    titre: "Projet GitOps – Chaîne CI/CD sur Kubernetes",
+    domaines: ["Cloud / DevOps"],
+    contexte: "UE Intégration continue et déploiement continu (UAM, 2025-2026).",
+    role: "Conception et réalisation complètes, puis documentation de chaque étape.",
+    technologies: ["Kubernetes", "ArgoCD", "Tekton", "OPA Gatekeeper", "WSL2"],
+    resultat:
+      "Déploiement automatique depuis Git, avec des règles de conformité appliquées au cluster ; site de documentation en ligne.",
+    liens: [
+      { type: "site", label: "Documentation", url: "https://gitops.aliou-thiam.info" },
+      { type: "code", label: "GitHub – gitops-app", url: "https://github.com/thaliou/gitops-app" },
+      { type: "code", label: "GitHub – gitops-env", url: "https://github.com/thaliou/gitops-env" },
+    ],
+    // À COMPLÉTER : capture d'écran (image).
+  },
+  {
+    titre: "Infrastructure réseau sécurisée",
+    domaines: ["Cybersécurité & réseaux"],
+    contexte: "Projet Services réseaux & sécurité, Polytech Diamniadio (juillet 2026).",
+    role: "Déploiement et sécurisation de l'infrastructure.",
+    technologies: [
+      "Linux multi-serveurs",
+      "DNS",
+      "DHCP",
+      "Messagerie",
+      "Partage de fichiers",
+      "PKI interne",
+      "LDAP",
+      "Kerberos",
+      "802.1X",
+      "Zabbix / SNMP",
+    ],
+    resultat: "Authentification centralisée et supervision avec alertes automatiques.",
+    image: "projects/projet1.png",
+    liens: [
+      { type: "code", label: "GitHub", url: "https://github.com/thaliou/projet-reseau-securise" },
+      // À COMPLÉTER : ajouter le site statique quand il sera en ligne.
+    ],
+  },
+  {
+    titre: "Plateforme de gestion des voyages d'études – UAM",
+    domaines: ["Développement logiciel"],
+    contexte: "Stage de fin de Licence à l'UAM (décembre 2025 – février 2026).",
+    role:
+      "Analyse des besoins, modélisation de la base de données, développement de bout en bout et documentation technique.",
+    technologies: ["MongoDB", "Express", "React", "Node.js", "PowerAMC"],
+    resultat:
+      "Circuit de validation multi-rôles (enseignant, commission, comptabilité, rectorat, admin) pour les candidatures des enseignants-chercheurs.",
+    image: "projects/travel_platform.png",
+    note: "Code non public (propriété de l'UAM)",
   },
   {
     titre: "Typing Game Athiam",
+    domaines: ["Développement logiciel"],
     description:
       "Un jeu de dactylographie interactif conçu pour améliorer la vitesse et la précision de frappe. Développé avec une logique pure en JavaScript pour une performance optimale.",
     technologies: ["HTML5", "CSS3", "JavaScript"],
     image: "projects/image.png",
-    demo: "https://typing-game.aliou-thiam.info",
-    code: "https://github.com/thaliou/typing-game",
+    liens: [
+      { type: "demo", label: "Démo", url: "https://typing-game.aliou-thiam.info" },
+      { type: "code", label: "GitHub", url: "https://github.com/thaliou/typing-game" },
+    ],
+    // À COMPLÉTER : contexte, rôle et résultat concret.
   },
   {
-    titre: "Plateforme de Voyages",
+    titre: "Assistant Chatbot SSD",
+    domaines: ["Développement logiciel"],
     description:
-      "Dashboard React pour la gestion des candidatures et des commissions de voyages universitaires. Interface intuitive et gestion des états.",
-    technologies: ["React", "Dashboard", "UI/UX"],
-    image: "projects/travel_platform.png",
-  },
-  {
-    titre: "Projet VPN IPsec",
-    description:
-      "Simulation d'interconnexion site-à-site sécurisée avec GNS3. Configuration des tunnels et sécurisation des échanges de données.",
-    technologies: ["GNS3", "Cisco", "Network"],
-    image: "projects/vpn_ipsec.png",
+      "Développement d'un agent conversationnel intelligent. Logique personnalisée pour le traitement des requêtes et interface utilisateur moderne.",
+    technologies: ["JavaScript", "React", "CSS"],
+    image: "projects/chatbot.png",
+    liens: [
+      { type: "demo", label: "Démo", url: "https://chatbot.aliou-thiam.info" },
+      { type: "code", label: "GitHub", url: "https://github.com/thaliou/chatbot-project-ssd" },
+    ],
+    // À COMPLÉTER : contexte, rôle et résultat concret ; préciser la
+    // technique utilisée (règles, NLP, modèle de langage…) : si c'est de l'IA,
+    // ajouter "Data & IA" dans domaines.
   },
 ];
 
-// À compléter : la section s'affichera dès qu'il y aura au moins une entrée.
-// Exemple :
-// { titre: "1er prix hackathon", organisme: "UAM", annee: "2024" },
-export const distinctions: Distinction[] = [];
+export const distinctions: Distinction[] = [
+  {
+    type: "prix",
+    titre: "1er prix – Urban Digital Services Hackathon",
+    date: "Octobre 2026",
+    description:
+      "Équipe « My Way » : application d'orientation sur campus servie par un réseau 5G autonome ; j'ai porté la partie technique.",
+    icone: "award",
+  },
+  {
+    type: "événement",
+    titre: "DIGITAfrica Summer School – déploiement 5G",
+    date: "Octobre 2026",
+    description: "Cœur 5G, RAN (gNodeB), UE virtuels sous Linux.",
+    icone: "radio-tower",
+  },
+  {
+    type: "événement",
+    titre: "Innovation Days ATSA–ASECNA 2026 – AI Agents Challenge",
+    date: "2026", // À COMPLÉTER : mois.
+    lieu: "ERNAM Dakar",
+    // À COMPLÉTER : rôle et résultat (projet réalisé, classement…).
+    icone: "bot",
+  },
+];
