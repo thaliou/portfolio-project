@@ -124,6 +124,8 @@ export interface Projet {
   /** Résumé libre, pour un projet sans contexte/rôle/résultat détaillés. */
   description?: string;
   image?: ImageKey;
+  /** Texte alternatif de l'image ; par défaut « Aperçu du projet … ». */
+  imageAlt?: string;
   /** Aucun lien = aucun bouton. */
   liens?: LienProjet[];
   /** Mention affichée à la place des liens, ex. code non public. */
@@ -198,9 +200,14 @@ export const competences: GroupeCompetences[] = [
     domaine: "Data & IA",
     icone: "database",
     resume:
-      "Option Systèmes d'Information et Données : modélisation et bases de données SQL et NoSQL, Python, participation à l'AI Agents Challenge (Innovation Days ATSA–ASECNA 2026).",
+      "Classification d'images par deep learning (SorghoScan : jeu de données constitué en binôme, 95,9 % d'accuracy, application Streamlit en ligne), option Systèmes d'Information et Données, bases de données SQL et NoSQL.",
     competences: [
       "Python",
+      "pandas",
+      "scikit-learn",
+      "TensorFlow / Keras",
+      "Deep learning (classification d'images)",
+      "Streamlit",
       "SQL",
       "SQL Server",
       "MySQL",
@@ -210,8 +217,8 @@ export const competences: GroupeCompetences[] = [
       "Jupyter",
       "Anaconda",
       "Google Colab",
-      // À COMPLÉTER : bibliothèques et outils data/IA réellement pratiqués
-      // (ex. pandas, scikit-learn, Power BI, LLM / agents IA…).
+      // À COMPLÉTER : autres outils data/IA réellement pratiqués
+      // (ex. Power BI, LLM / agents IA…).
     ],
   },
   {
@@ -335,6 +342,41 @@ export const formation: Formation[] = [
 //   liens: [{ type: "code", label: "GitHub", url: "https://github.com/…" }],
 // },
 export const projets: Projet[] = [
+  {
+    titre: "SorghoScan – Reconnaissance des ravageurs du sorgho par l'image",
+    domaines: ["Data & IA"],
+    contexte:
+      "Projet du cours Principes et Techniques de Data Science, en binôme (UAM, décembre 2026). À partir de la photo d'une feuille ou d'une tige abîmée, le modèle propose le ravageur responsable. Aucun jeu d'images public adapté n'existait, à part pour les pucerons : nous avons constitué le nôtre.",
+    role:
+      "Collecte et tri d'une partie des images, contrôle de l'accord entre annotateurs (kappa de 0,92), entraînement et évaluation des modèles, mise en ligne de l'application.",
+    technologies: [
+      "Python",
+      "TensorFlow / Keras",
+      "EfficientNet",
+      "Transfer learning",
+      "scikit-learn",
+      "pandas",
+      "Streamlit",
+      "Google Colab",
+    ],
+    resultat:
+      "95,9 % d'accuracy et F1 macro de 0,945 sur 97 images de test, pour 4 classes (pucerons, chenille légionnaire, foreurs de tige, plante saine). Limites mesurées et documentées : 91,7 % sur les seules photos du web, et peu d'images pour deux classes.",
+    // À COMPLÉTER : capture d'écran de la page d'accueil (16:9), à déposer dans
+    // src/assets/projects/sorghoscan.png, puis décommenter les deux lignes :
+    // image: "projects/sorghoscan.png",
+    // imageAlt: "Page d'accueil de l'application SorghoScan",
+    // Ne publier aucune photo du jeu de données (licences souvent inconnues).
+    liens: [
+      { type: "demo", label: "Démo", url: "https://sorghoscan.streamlit.app/" },
+      {
+        type: "site",
+        label: "Rapport (PDF)",
+        url: "https://github.com/thaliou/ravageurs-sorgho/blob/main/docs/Rapport_Ravageurs_Sorgho.pdf",
+      },
+      { type: "code", label: "GitHub – projet", url: "https://github.com/thaliou/ravageurs-sorgho" },
+      { type: "code", label: "GitHub – application", url: "https://github.com/thaliou/sorghoscan" },
+    ],
+  },
   {
     titre: "My Way – Orientation sur campus via un réseau 5G autonome",
     domaines: ["Cybersécurité & réseaux", "Développement logiciel"],

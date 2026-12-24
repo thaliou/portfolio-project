@@ -28,7 +28,7 @@ const Visuel = ({ projet }: { projet: Projet }) => {
             <div className="aspect-video mb-4 overflow-hidden rounded-xl">
                 <Picture
                     image={projet.image}
-                    alt={`Aperçu du projet ${projet.titre}`}
+                    alt={projet.imageAlt ?? `Aperçu du projet ${projet.titre}`}
                     sizes="(min-width: 1152px) 528px, (min-width: 768px) 46vw, 90vw"
                     className="w-full h-full object-cover"
                 />
