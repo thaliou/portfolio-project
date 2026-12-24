@@ -417,8 +417,8 @@ export const projets: Projet[] = [
     ],
     resultat: [
       "Nettoyage et calcul automatisés : 180 incidents uniques, 152 pannes, MTTR, score de priorité pondéré (pannes, criticité, durée, ancienneté), détection de 63 anomalies (doublons, durées manquantes ou négatives, incohérences).",
-      "22 contrôles bloquants : le script s'arrête si un chiffre diffère de la référence, ce qui garantit la cohérence entre le tableau de bord et l'agent IA.",
-      "Tableau de bord en 6 pages, filtrable par site, avec 14 recommandations à valider ou rejeter, génération d'ordres de travail et de rapports PDF.",
+      "30 contrôles bloquants : le script s'arrête si un chiffre diffère de la référence, ce qui garantit la cohérence entre le tableau de bord et l'agent IA.",
+      "Tableau de bord en 7 pages, filtrable par site, avec 14 recommandations à valider ou rejeter, génération d'ordres de travail et de rapports PDF.",
       "Aucune action automatique : chaque recommandation est validée par un humain.",
     ],
     // Capture du tableau de bord recadrée sans le logo ni la barre latérale :
