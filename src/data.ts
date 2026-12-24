@@ -228,7 +228,7 @@ export const competences: GroupeCompetences[] = [
     domaine: "Cloud / DevOps",
     icone: "cloud",
     resume:
-      "Chaîne GitOps complète sur Kubernetes : déploiement automatique depuis Git avec ArgoCD et Tekton, règles de conformité appliquées au cluster avec OPA Gatekeeper.",
+      "Chaîne GitOps complète sur Kubernetes (ArgoCD, Tekton, règles de conformité OPA Gatekeeper) ; intégration continue GitHub Actions et déploiement Docker Compose des microservices de My Way.",
     competences: [
       "Kubernetes",
       "GitOps",
@@ -236,11 +236,14 @@ export const competences: GroupeCompetences[] = [
       "CI/CD",
       "Tekton",
       "OPA Gatekeeper (policy as code)",
+      "Docker",
+      "Docker Compose",
+      "GitHub Actions",
       "Git / GitHub",
       "Linux",
       "WSL2",
       "Virtualisation (VirtualBox, VMware)",
-      // À COMPLÉTER : Docker, cloud public (AWS, Azure, GCP), Terraform…
+      // À COMPLÉTER : cloud public (AWS, Azure, GCP), Terraform…
       // seulement s'ils ont été pratiqués.
     ],
   },
@@ -269,15 +272,21 @@ export const competences: GroupeCompetences[] = [
     domaine: "Développement logiciel",
     icone: "code",
     resume:
-      "Plateforme MERN développée de bout en bout pendant le stage de fin de Licence, avec un circuit de validation multi-rôles, et outils internes en entreprise.",
+      "Plateforme multi-sites en microservices Spring Boot avec tests automatisés (My Way), plateforme MERN développée de bout en bout pendant le stage de fin de Licence, et outils internes en entreprise.",
     competences: [
       "JavaScript",
+      "TypeScript",
       "React",
       "Node.js",
       "Express",
       "MongoDB",
       "MERN",
       "Java",
+      "Spring Boot",
+      "Microservices",
+      "PostgreSQL",
+      "API REST",
+      "Tests automatisés",
       "Python",
       "PHP",
       "Bash",
@@ -346,24 +355,36 @@ export const formation: Formation[] = [
 // },
 export const projets: Projet[] = [
   {
-    titre: "My Way – Orientation sur campus via un réseau 5G autonome",
-    domaines: ["Cybersécurité & réseaux", "Développement logiciel"],
+    titre: "My Way – Guide de campus par QR code, sur réseau 5G ou web",
+    domaines: ["Développement logiciel", "Cybersécurité & réseaux", "Cloud / DevOps"],
     contexte:
-      "Hackathon Urban Digital Services, DIGITAfrica Summer School (octobre 2026). Un nouvel arrivant scanne un QR code, se connecte au réseau 5G local, choisit un lieu sans rien taper et reçoit un itinéraire avec une photo du bâtiment, sans internet.",
+      "Né au Urban Digital Services Hackathon (DIGITAfrica Summer School, octobre 2026), puis poursuivi. Un nouvel arrivant scanne un QR code, touche sa destination et voit le plus court chemin sur le plan du campus, avec la distance, le temps de marche et la photo du bâtiment, sans GPS.",
     role:
-      "Partie technique en équipe (déploiement du réseau et de l'application) et présentation technique devant le jury.",
+      "Au hackathon : partie technique en équipe et présentation technique devant le jury. Depuis : développement de la plateforme multi-sites en microservices.",
     technologies: [
-      "Cœur 5G",
-      "RAN",
-      "UE virtuel",
-      "Linux",
-      "Point d'accès Wi-Fi",
-      "Application web",
-      "Évolution en React + Spring Boot",
+      "React",
+      "TypeScript",
+      "Leaflet",
+      "Java",
+      "Spring Boot",
+      "Spring Cloud Gateway",
+      "PostgreSQL",
+      "Docker Compose",
+      "GitHub Actions",
+      "Playwright",
+      "Testcontainers",
+      "Cœur 5G OpenAirInterface",
     ],
-    resultat: "1er prix du hackathon ; projet poursuivi au-delà de l'événement.",
-    // À COMPLÉTER : lien GitHub https://github.com/thaliou/campus-guide-5g
-    // quand le dépôt sera public ; capture d'écran (image).
+    resultat: [
+      "1er prix du hackathon.",
+      "Plateforme de 3 services Spring Boot qui gère plusieurs campus (EPT et UAM), avec calcul du plus court chemin et option de trajet accessible.",
+      "Outil d'administration sans code : plan, lieux, allées, versions publiées, rôles et journal.",
+      "Intégration continue : tests des services, du frontend et de bout en bout, scan des secrets sur tout l'historique Git.",
+      "Trois déploiements : microservices, réseau 5G, ou version statique hors ligne.",
+    ],
+    image: "projects/my-way.png",
+    imageAlt: "Éditeur d'allées de My Way sur le plan de l'EPT",
+    liens: [{ type: "code", label: "GitHub", url: "https://github.com/thaliou/campus-guide-5g" }],
   },
   {
     titre: "SorghoScan – Reconnaissance des ravageurs du sorgho par l'image",
