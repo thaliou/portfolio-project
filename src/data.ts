@@ -120,7 +120,8 @@ export interface Projet {
   contexte?: string;
   role?: string;
   technologies: string[];
-  resultat?: string;
+  /** Une phrase, ou une liste de points (affichée en liste à puces). */
+  resultat?: string | string[];
   /** Résumé libre, pour un projet sans contexte/rôle/résultat détaillés. */
   description?: string;
   image?: ImageKey;
@@ -200,13 +201,15 @@ export const competences: GroupeCompetences[] = [
     domaine: "Data & IA",
     icone: "database",
     resume:
-      "Classification d'images par deep learning (SorghoScan : jeu de données constitué en binôme, 95,9 % d'accuracy, application Streamlit en ligne), option Systèmes d'Information et Données, bases de données SQL et NoSQL.",
+      "Classification d'images par deep learning (SorghoScan : jeu de données constitué en binôme, 95,9 % d'accuracy, application Streamlit en ligne), assistant IA d'aide à la décision sur données fictives (BaliseIA : contrôle qualité des données, agent Copilot Studio), option Systèmes d'Information et Données.",
     competences: [
       "Python",
       "pandas",
       "scikit-learn",
       "TensorFlow / Keras",
       "Deep learning (classification d'images)",
+      "Agents IA (Copilot Studio)",
+      "Préparation et contrôle qualité des données",
       "Streamlit",
       "SQL",
       "SQL Server",
@@ -218,7 +221,7 @@ export const competences: GroupeCompetences[] = [
       "Anaconda",
       "Google Colab",
       // À COMPLÉTER : autres outils data/IA réellement pratiqués
-      // (ex. Power BI, LLM / agents IA…).
+      // (ex. Power BI, API de modèles de langage…).
     ],
   },
   {
@@ -397,6 +400,34 @@ export const projets: Projet[] = [
     ],
   },
   {
+    titre: "BaliseIA – Assistant IA pour la maintenance du balisage aéroportuaire",
+    domaines: ["Data & IA"],
+    contexte:
+      "Innovation Days ATSA–ASECNA 2026, AI Agents Challenge (ERNAM Dakar), thématique « Maintenance du balisage », groupe G4 de l'UAM (novembre 2026). À partir d'un fichier brut d'incidents et d'interventions sur 30 équipements de balisage (Dakar, Niamey, Abidjan), l'outil priorise les équipements à traiter, propose des recommandations et laisse la décision finale à l'expert métier. Données fictives fournies par les organisateurs.",
+    role:
+      "Travail d'équipe sur l'ensemble du projet ; j'ai porté plus particulièrement la conception et le développement de l'outil (préparation des données, tableau de bord) et l'intégration de l'agent IA.",
+    technologies: [
+      "Python",
+      "pandas",
+      "Microsoft Copilot Studio (agent IA conversationnel avec base de connaissances)",
+      "Bot Framework Web Chat / Direct Line",
+      "JavaScript",
+      "HTML/CSS",
+      "SVG",
+    ],
+    resultat: [
+      "Nettoyage et calcul automatisés : 180 incidents uniques, 152 pannes, MTTR, score de priorité pondéré (pannes, criticité, durée, ancienneté), détection de 63 anomalies (doublons, durées manquantes ou négatives, incohérences).",
+      "30 contrôles bloquants : le script s'arrête si un chiffre diffère de la référence, ce qui garantit la cohérence entre le tableau de bord et l'agent IA.",
+      "Tableau de bord en 7 pages, filtrable par site, avec 14 recommandations à valider ou rejeter, génération d'ordres de travail et de rapports PDF.",
+      "Aucune action automatique : chaque recommandation est validée par un humain.",
+    ],
+    // Capture du tableau de bord recadrée sans le logo ni la barre latérale :
+    // aucun logo ni charte graphique de l'ASECNA sur le portfolio.
+    image: "projects/baliseia.png",
+    imageAlt: "Page d'accueil du tableau de bord BaliseIA",
+    liens: [{ type: "code", label: "GitHub", url: "https://github.com/thaliou/baliseIA" }],
+  },
+  {
     titre: "Projet GitOps – Chaîne CI/CD sur Kubernetes",
     domaines: ["Cloud / DevOps"],
     contexte: "UE Intégration continue et déploiement continu (UAM, 2025-2026).",
@@ -497,9 +528,9 @@ export const distinctions: Distinction[] = [
   {
     type: "événement",
     titre: "Innovation Days ATSA–ASECNA 2026 – AI Agents Challenge",
-    date: "2026", // À COMPLÉTER : mois.
+    date: "Novembre 2026",
     lieu: "ERNAM Dakar",
-    // À COMPLÉTER : rôle et résultat (projet réalisé, classement…).
+    description: "Conception de BaliseIA, assistant IA de maintenance du balisage (voir le projet).",
     icone: "bot",
   },
 ];
