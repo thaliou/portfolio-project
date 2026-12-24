@@ -456,12 +456,13 @@ export const projets: Projet[] = [
     technologies: ["Kubernetes", "ArgoCD", "Tekton", "OPA Gatekeeper", "WSL2"],
     resultat:
       "Déploiement automatique depuis Git, avec des règles de conformité appliquées au cluster ; site de documentation en ligne.",
+    image: "projects/gitops.png",
+    imageAlt: "Schéma de la chaîne GitOps : code, Tekton, dépôt Git, ArgoCD, Gatekeeper et Kubernetes",
     liens: [
       { type: "site", label: "Documentation", url: "https://gitops.aliou-thiam.info" },
       { type: "code", label: "GitHub – gitops-app", url: "https://github.com/thaliou/gitops-app" },
       { type: "code", label: "GitHub – gitops-env", url: "https://github.com/thaliou/gitops-env" },
     ],
-    // À COMPLÉTER : capture d'écran (image).
   },
   {
     titre: "Infrastructure réseau sécurisée",
