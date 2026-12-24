@@ -51,7 +51,7 @@ const Home = () => {
                     alt={profil.photoAlt}
                     sizes="384px"
                     priority
-                    className="w-96 h-96 object-cover border-8 border-accent shadow-xl"
+                    className="w-96 h-96 object-cover object-top border-8 border-accent shadow-xl"
                     style={{
                         borderRadius: "30% 70% 70% 30% / 67% 62% 38% 33%"
                     }}

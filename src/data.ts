@@ -6,7 +6,7 @@
 // Ce même contenu alimente aussi /llms.txt, les données structurées (JSON-LD)
 // lues par Google et le sitemap : tout reste cohérent automatiquement.
 //
-// - Images : chemin relatif à src/assets/ (ex. "projects/chatbot.png").
+// - Images : chemin relatif à src/assets/ (ex. "projects/my-way.png").
 //   Une nouvelle image déposée dans src/assets/ est optimisée automatiquement
 //   au prochain `npm run dev` ou `npm run build` ; son nom devient alors
 //   accepté ici (TypeScript signale une faute de frappe).
@@ -168,7 +168,7 @@ export const profil: Profil = {
     "Élève-ingénieur en 4e année – Informatique, option Systèmes d'Information et Données (SID), Polytech Diamniadio – UAM",
   intitule: "Élève-ingénieur en informatique, option Systèmes d'Information et Données",
   presentation:
-    "Élève-ingénieur en Systèmes d'Information et Données à Polytech Diamniadio, je travaille sur toute la chaîne : données et IA, développement, déploiement cloud et sécurité. Je recherche un stage de fin d'études de 6 mois, à partir de février-mars 2027, dans l'un de ces domaines.",
+    "Je travaille sur toute la chaîne : données et IA, développement, déploiement cloud et sécurité. Je recherche un stage de fin d'études de 6 mois, à partir de février-mars 2027, dans l'un de ces domaines.",
   recherche: {
     type: "Stage de fin d'études",
     duree: "6 mois",
@@ -430,7 +430,7 @@ export const projets: Projet[] = [
     technologies: [
       "Python",
       "pandas",
-      "Microsoft Copilot Studio (agent IA conversationnel avec base de connaissances)",
+      "Microsoft Copilot Studio",
       "Bot Framework Web Chat / Direct Line",
       "JavaScript",
       "HTML/CSS",
@@ -451,7 +451,7 @@ export const projets: Projet[] = [
   {
     titre: "Projet GitOps – Chaîne CI/CD sur Kubernetes",
     domaines: ["Cloud / DevOps"],
-    contexte: "UE Intégration continue et déploiement continu (UAM, 2025-2026).",
+    contexte: "UE Intégration continue et déploiement continu (UAM, décembre 2026).",
     role: "Conception et réalisation complètes, puis documentation de chaque étape.",
     technologies: ["Kubernetes", "ArgoCD", "Tekton", "OPA Gatekeeper", "WSL2"],
     resultat:
@@ -512,21 +512,6 @@ export const projets: Projet[] = [
       { type: "code", label: "GitHub", url: "https://github.com/thaliou/typing-game" },
     ],
     // À COMPLÉTER : contexte, rôle et résultat concret.
-  },
-  {
-    titre: "Assistant Chatbot SSD",
-    domaines: ["Développement logiciel"],
-    description:
-      "Développement d'un agent conversationnel intelligent. Logique personnalisée pour le traitement des requêtes et interface utilisateur moderne.",
-    technologies: ["JavaScript", "React", "CSS"],
-    image: "projects/chatbot.png",
-    liens: [
-      { type: "demo", label: "Démo", url: "https://chatbot.aliou-thiam.info" },
-      { type: "code", label: "GitHub", url: "https://github.com/thaliou/chatbot-project-ssd" },
-    ],
-    // À COMPLÉTER : contexte, rôle et résultat concret ; préciser la
-    // technique utilisée (règles, NLP, modèle de langage…) : si c'est de l'IA,
-    // ajouter "Data & IA" dans domaines.
   },
 ];
 
