@@ -343,41 +343,6 @@ export const formation: Formation[] = [
 // },
 export const projets: Projet[] = [
   {
-    titre: "SorghoScan – Reconnaissance des ravageurs du sorgho par l'image",
-    domaines: ["Data & IA"],
-    contexte:
-      "Projet du cours Principes et Techniques de Data Science, en binôme (UAM, décembre 2026). À partir de la photo d'une feuille ou d'une tige abîmée, le modèle propose le ravageur responsable. Aucun jeu d'images public adapté n'existait, à part pour les pucerons : nous avons constitué le nôtre.",
-    role:
-      "Collecte et tri d'une partie des images, contrôle de l'accord entre annotateurs (kappa de 0,92), entraînement et évaluation des modèles, mise en ligne de l'application.",
-    technologies: [
-      "Python",
-      "TensorFlow / Keras",
-      "EfficientNet",
-      "Transfer learning",
-      "scikit-learn",
-      "pandas",
-      "Streamlit",
-      "Google Colab",
-    ],
-    resultat:
-      "95,9 % d'accuracy et F1 macro de 0,945 sur 97 images de test, pour 4 classes (pucerons, chenille légionnaire, foreurs de tige, plante saine). Limites mesurées et documentées : 91,7 % sur les seules photos du web, et peu d'images pour deux classes.",
-    // À COMPLÉTER : capture d'écran de la page d'accueil (16:9), à déposer dans
-    // src/assets/projects/sorghoscan.png, puis décommenter les deux lignes :
-    // image: "projects/sorghoscan.png",
-    // imageAlt: "Page d'accueil de l'application SorghoScan",
-    // Ne publier aucune photo du jeu de données (licences souvent inconnues).
-    liens: [
-      { type: "demo", label: "Démo", url: "https://sorghoscan.streamlit.app/" },
-      {
-        type: "site",
-        label: "Rapport (PDF)",
-        url: "https://github.com/thaliou/ravageurs-sorgho/blob/main/docs/Rapport_Ravageurs_Sorgho.pdf",
-      },
-      { type: "code", label: "GitHub – projet", url: "https://github.com/thaliou/ravageurs-sorgho" },
-      { type: "code", label: "GitHub – application", url: "https://github.com/thaliou/sorghoscan" },
-    ],
-  },
-  {
     titre: "My Way – Orientation sur campus via un réseau 5G autonome",
     domaines: ["Cybersécurité & réseaux", "Développement logiciel"],
     contexte:
@@ -396,6 +361,40 @@ export const projets: Projet[] = [
     resultat: "1er prix du hackathon ; projet poursuivi au-delà de l'événement.",
     // À COMPLÉTER : lien GitHub https://github.com/thaliou/campus-guide-5g
     // quand le dépôt sera public ; capture d'écran (image).
+  },
+  {
+    titre: "SorghoScan – Reconnaissance des ravageurs du sorgho par l'image",
+    domaines: ["Data & IA"],
+    contexte:
+      "Projet du cours Principes et Techniques de Data Science, en binôme (UAM, décembre 2026). À partir de la photo d'une feuille ou d'une tige abîmée, le modèle propose le ravageur responsable. Aucun jeu d'images public adapté n'existait, à part pour les pucerons : nous avons constitué le nôtre.",
+    role:
+      "Collecte et tri d'une partie des images, contrôle de l'accord entre annotateurs (kappa de 0,92), entraînement et évaluation des modèles, mise en ligne de l'application.",
+    technologies: [
+      "Python",
+      "TensorFlow / Keras",
+      "EfficientNet",
+      "Transfer learning",
+      "scikit-learn",
+      "pandas",
+      "Streamlit",
+      "Google Colab",
+    ],
+    resultat:
+      "95,9 % d'accuracy et F1 macro de 0,945 sur 97 images de test, pour 4 classes (pucerons, chenille légionnaire, foreurs de tige, plante saine). Limites mesurées et documentées : 91,7 % sur les seules photos du web, et peu d'images pour deux classes.",
+    // Capture de l'application uniquement : ne publier aucune photo du jeu de
+    // données (licences souvent inconnues).
+    image: "projects/sorghoscan.png",
+    imageAlt: "Page d'accueil de l'application SorghoScan",
+    liens: [
+      { type: "demo", label: "Démo", url: "https://sorghoscan.streamlit.app/" },
+      {
+        type: "site",
+        label: "Rapport (PDF)",
+        url: "https://github.com/thaliou/ravageurs-sorgho/blob/main/docs/Rapport_Ravageurs_Sorgho.pdf",
+      },
+      { type: "code", label: "GitHub – projet", url: "https://github.com/thaliou/ravageurs-sorgho" },
+      { type: "code", label: "GitHub – application", url: "https://github.com/thaliou/sorghoscan" },
+    ],
   },
   {
     titre: "Projet GitOps – Chaîne CI/CD sur Kubernetes",
