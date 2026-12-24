@@ -91,7 +91,12 @@ export function llmsTxt() {
     if (p.contexte) ajouter(`Contexte : ${p.contexte}`)
     if (p.role) ajouter(`Rôle : ${p.role}`)
     ajouter(`Technologies : ${p.technologies.join(", ")}.`)
-    if (p.resultat) ajouter(`Résultat : ${p.resultat}`)
+    if (Array.isArray(p.resultat)) {
+      ajouter("Résultat :")
+      for (const point of p.resultat) ajouter(`- ${point}`)
+    } else if (p.resultat) {
+      ajouter(`Résultat : ${p.resultat}`)
+    }
     for (const l of p.liens ?? []) ajouter(`- ${l.label} : ${l.url}`)
     if (p.note) ajouter(`- ${p.note}`)
     ajouter("")

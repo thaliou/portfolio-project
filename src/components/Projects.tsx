@@ -96,7 +96,15 @@ const Projects = () => {
                             {projet.resultat && (
                                 <div>
                                     <dt className="font-bold text-accent">Résultat</dt>
-                                    <dd>{projet.resultat}</dd>
+                                    <dd>
+                                        {Array.isArray(projet.resultat) ? (
+                                            <ul className="list-disc ml-5 space-y-1">
+                                                {projet.resultat.map((point) => <li key={point}>{point}</li>)}
+                                            </ul>
+                                        ) : (
+                                            projet.resultat
+                                        )}
+                                    </dd>
                                 </div>
                             )}
                         </dl>
