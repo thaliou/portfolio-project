@@ -211,6 +211,8 @@ export const competences: GroupeCompetences[] = [
       "Agents IA (Copilot Studio)",
       "Préparation et contrôle qualité des données",
       "Streamlit",
+      "Apache Spark / PySpark",
+      "Parquet",
       "SQL",
       "SQL Server",
       "MySQL",
@@ -228,7 +230,7 @@ export const competences: GroupeCompetences[] = [
     domaine: "Cloud / DevOps",
     icone: "cloud",
     resume:
-      "Chaîne GitOps complète sur Kubernetes (ArgoCD, Tekton, règles de conformité OPA Gatekeeper) ; intégration continue GitHub Actions et déploiement Docker Compose des microservices de My Way.",
+      "Chaîne GitOps complète sur Kubernetes (ArgoCD, Tekton, règles de conformité OPA Gatekeeper) ; calcul Spark sur un cluster AWS éphémère (EMR, S3, IAM, EC2) ; intégration continue GitHub Actions et déploiement Docker Compose des microservices de My Way.",
     competences: [
       "Kubernetes",
       "GitOps",
@@ -236,6 +238,7 @@ export const competences: GroupeCompetences[] = [
       "CI/CD",
       "Tekton",
       "OPA Gatekeeper (policy as code)",
+      "AWS (EMR, S3, IAM, EC2)",
       "Docker",
       "Docker Compose",
       "GitHub Actions",
@@ -243,7 +246,7 @@ export const competences: GroupeCompetences[] = [
       "Linux",
       "WSL2",
       "Virtualisation (VirtualBox, VMware)",
-      // À COMPLÉTER : cloud public (AWS, Azure, GCP), Terraform…
+      // À COMPLÉTER : autre cloud public (Azure, GCP), Terraform…
       // seulement s'ils ont été pratiqués.
     ],
   },
@@ -447,6 +450,29 @@ export const projets: Projet[] = [
     image: "projects/baliseia.png",
     imageAlt: "Page d'accueil du tableau de bord BaliseIA",
     liens: [{ type: "code", label: "GitHub", url: "https://github.com/thaliou/baliseIA" }],
+  },
+  {
+    titre: "Spark sur Amazon EMR – Calcul distribué sur un cluster éphémère",
+    domaines: ["Data & IA", "Cloud / DevOps"],
+    contexte:
+      "Module Big Data (UAM, décembre 2026). Créer un cluster Amazon EMR, calculer avec Spark le chiffre d'affaires par pays de 100 000 transactions stockées dans S3, puis tout supprimer. Jeu de données d'entraînement.",
+    role:
+      "Projet individuel : script PySpark, rôles IAM, réseau et accès SSH, création du cluster, vérification du résultat, suppression et documentation.",
+    technologies: ["Amazon EMR", "Apache Spark", "PySpark", "YARN", "Amazon S3", "IAM", "EC2", "Parquet"],
+    resultat: [
+      "Cluster de 3 machines (1 primaire, 2 Core) : 100 000 lignes traitées, résultat écrit en Parquet dans S3 et contrôlé par un second script.",
+      "Aucune clé AWS copiée sur le cluster : accès par deux rôles IAM distincts, SSH limité à une seule adresse IP.",
+      "Coût maîtrisé : cluster supprimé après 50 minutes, moins d'un dollar estimé.",
+      "Site de documentation étape par étape, avec les erreurs rencontrées.",
+    ],
+    // Schéma d'architecture du dépôt emr-site, mis en 16:9 par ajout de blanc
+    // en haut et en bas (rien n'est coupé).
+    image: "projects/emr.png",
+    imageAlt: "Architecture du projet : S3, cluster EMR et accès SSH",
+    liens: [
+      { type: "site", label: "Documentation", url: "https://emr.aliou-thiam.info" },
+      { type: "code", label: "GitHub", url: "https://github.com/thaliou/emr-spark" },
+    ],
   },
   {
     titre: "Projet GitOps – Chaîne CI/CD sur Kubernetes",
