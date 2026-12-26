@@ -75,7 +75,7 @@ jobs:
       #    le lockfile ou le code change ; « restore-keys » permet de repartir
       #    d'un cache proche plutôt que de zéro.
       - name: Cache du build Next.js
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .next/cache
           key: nextjs-${{ hashFiles('package-lock.json') }}-${{ hashFiles('app/**', 'src/**') }}
