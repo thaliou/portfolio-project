@@ -9,7 +9,7 @@ export interface LienMenu {
 }
 
 // Menu des petits écrans : un bouton qui ouvre la liste des sections.
-// Seul composant interactif du site, donc seul à envoyer du JavaScript.
+// Composant interactif, comme le détail des projets (DetailProjet).
 const MobileMenu = ({ liens }: { liens: LienMenu[] }) => {
   const [ouvert, setOuvert] = useState(false)
   const bouton = useRef<HTMLButtonElement>(null)
