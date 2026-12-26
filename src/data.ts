@@ -93,6 +93,8 @@ export interface GroupeCompetences {
 }
 
 export interface Experience {
+  /** Identifiant unique et stable (lu par /profil.json) : ne pas le modifier. */
+  id: string;
   poste: string;
   entreprise: string;
   periode: string;
@@ -101,6 +103,8 @@ export interface Experience {
 }
 
 export interface Formation {
+  /** Identifiant unique et stable (lu par /profil.json) : ne pas le modifier. */
+  id: string;
   diplome: string;
   option?: string;
   etablissement: string;
@@ -117,6 +121,8 @@ export interface LienProjet {
 }
 
 export interface Projet {
+  /** Identifiant unique et stable (lu par /profil.json) : ne pas le modifier. */
+  id: string;
   titre: string;
   domaines: Domaine[];
   /** Résumé affiché sur la carte, 160 caractères maximum (3 lignes). Le
@@ -139,6 +145,8 @@ export interface Projet {
 }
 
 export interface Distinction {
+  /** Identifiant unique et stable (lu par /profil.json) : ne pas le modifier. */
+  id: string;
   /** « prix » : récompense obtenue ; « événement » : participation. */
   type: "prix" | "événement";
   titre: string;
@@ -308,6 +316,7 @@ export const competences: GroupeCompetences[] = [
 
 export const experiences: Experience[] = [
   {
+    id: "interprest",
     poste: "Stagiaire technicien informatique & développeur",
     entreprise: "Interprest SARL",
     periode: "Mars 2026 – mai 2026",
@@ -320,6 +329,7 @@ export const experiences: Experience[] = [
     icone: "server",
   },
   {
+    id: "stage-uam",
     poste: "Stage de fin de Licence – Développeur logiciel",
     entreprise: "UAM",
     periode: "Décembre 2025 – février 2026",
@@ -335,6 +345,7 @@ export const experiences: Experience[] = [
 
 export const formation: Formation[] = [
   {
+    id: "ingenieur",
     diplome: "Cycle ingénieur en Informatique",
     option: "Systèmes d'Information et Données (SID)",
     etablissement: "Polytech Diamniadio – UAM",
@@ -342,6 +353,7 @@ export const formation: Formation[] = [
     details: "En cours (4e année), fin prévue au premier semestre 2028",
   },
   {
+    id: "licence",
     diplome: "Licence en Systèmes Électroniques, Informatiques et de Télécommunications (SEIT)",
     option: "Ingénierie Informatique",
     etablissement: "Polytech Diamniadio – UAM",
@@ -354,6 +366,7 @@ export const formation: Formation[] = [
 // en Data & IA), copier ce modèle en tête de liste :
 //
 // {
+//   id: "mon-projet",                          // unique, ne plus le changer
 //   titre: "Nom du projet",
 //   domaines: ["Data & IA"],
 //   resume: "Ce que fait le projet et son résultat, en 160 caractères maximum.",
@@ -366,6 +379,7 @@ export const formation: Formation[] = [
 // },
 export const projets: Projet[] = [
   {
+    id: "my-way",
     titre: "My Way – Guide de campus par QR code, sur réseau 5G ou web",
     domaines: ["Développement logiciel", "Cybersécurité & réseaux", "Cloud / DevOps"],
     resume:
@@ -400,6 +414,7 @@ export const projets: Projet[] = [
     liens: [{ type: "code", label: "GitHub", url: "https://github.com/thaliou/campus-guide-5g" }],
   },
   {
+    id: "sorghoscan",
     titre: "SorghoScan – Reconnaissance des ravageurs du sorgho par l'image",
     domaines: ["Data & IA"],
     resume:
@@ -436,6 +451,7 @@ export const projets: Projet[] = [
     ],
   },
   {
+    id: "baliseia",
     titre: "BaliseIA – Assistant IA pour la maintenance du balisage aéroportuaire",
     domaines: ["Data & IA"],
     resume:
@@ -466,6 +482,7 @@ export const projets: Projet[] = [
     liens: [{ type: "code", label: "GitHub", url: "https://github.com/thaliou/baliseIA" }],
   },
   {
+    id: "emr",
     titre: "Spark sur Amazon EMR – Calcul distribué sur un cluster éphémère",
     domaines: ["Data & IA", "Cloud / DevOps"],
     resume:
@@ -491,6 +508,7 @@ export const projets: Projet[] = [
     ],
   },
   {
+    id: "gitops",
     titre: "Projet GitOps – Chaîne CI/CD sur Kubernetes",
     domaines: ["Cloud / DevOps"],
     resume:
@@ -509,6 +527,7 @@ export const projets: Projet[] = [
     ],
   },
   {
+    id: "reseau",
     titre: "Infrastructure réseau sécurisée",
     domaines: ["Cybersécurité & réseaux"],
     resume:
@@ -535,6 +554,7 @@ export const projets: Projet[] = [
     ],
   },
   {
+    id: "voyages-uam",
     titre: "Plateforme de gestion des voyages d'études – UAM",
     domaines: ["Développement logiciel"],
     resume:
@@ -550,6 +570,7 @@ export const projets: Projet[] = [
     note: "Code non public (propriété de l'UAM)",
   },
   {
+    id: "typing-game",
     titre: "Typing Game Athiam",
     domaines: ["Développement logiciel"],
     resume:
@@ -568,6 +589,7 @@ export const projets: Projet[] = [
 
 export const distinctions: Distinction[] = [
   {
+    id: "hackathon",
     type: "prix",
     titre: "1er prix – Urban Digital Services Hackathon",
     date: "Octobre 2026",
@@ -576,6 +598,7 @@ export const distinctions: Distinction[] = [
     icone: "award",
   },
   {
+    id: "digitafrica",
     type: "événement",
     titre: "DIGITAfrica Summer School – déploiement 5G",
     date: "Octobre 2026",
@@ -583,6 +606,7 @@ export const distinctions: Distinction[] = [
     icone: "radio-tower",
   },
   {
+    id: "innovation-days",
     type: "événement",
     titre: "Innovation Days ATSA–ASECNA 2026 – AI Agents Challenge",
     date: "Novembre 2026",

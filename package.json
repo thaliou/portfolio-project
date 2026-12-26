@@ -16,7 +16,8 @@
     "lint": "eslint .",
     "pretypecheck": "npm run images",
     "typecheck": "next typegen && tsc --noEmit",
-    "test:lisibilite": "node scripts/check-readable.mjs out/index.html"
+    "test:lisibilite": "node scripts/check-readable.mjs out/index.html",
+    "test:profil": "node scripts/check-profil-json.mjs out/profil.json"
   },
   "dependencies": {
     "lucide-react": "^0.469.0",
