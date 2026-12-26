@@ -54,6 +54,7 @@ export function llmsTxt() {
   ajouter(profil.presentation, "")
   ajouter(
     `Recherche : ${profil.recherche.type.toLowerCase()} de ${profil.recherche.duree}, à partir de ${profil.recherche.debut}, en ${profil.recherche.domaines.join(", ")}.`,
+    profil.recherche.precision,
     "",
   )
 

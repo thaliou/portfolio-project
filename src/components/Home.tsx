@@ -20,8 +20,11 @@ const Home = () => {
                     {profil.localisation.ville}, {profil.localisation.pays}
                 </p>
 
-                <p className="my-4 text-md text-center md:text-left max-w-2xl">
+                <p className="mt-4 text-md text-center md:text-left max-w-2xl">
                     {profil.presentation}
+                </p>
+                <p className="mt-2 mb-4 text-sm text-base-content/80 text-center md:text-left max-w-2xl">
+                    {profil.recherche.precision}
                 </p>
 
                 <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4">

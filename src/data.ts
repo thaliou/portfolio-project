@@ -64,6 +64,8 @@ export interface Profil {
     duree: string;
     debut: string;
     domaines: string[];
+    /** Phrase affichée en petit sous la présentation : place du stage dans le cursus. */
+    precision: string;
   };
   localisation: { ville: string; pays: string; codePays: string };
   langues: { langue: string; niveau: string; code: string }[];
@@ -177,6 +179,8 @@ export const profil: Profil = {
     duree: "6 mois",
     debut: "février-mars 2027",
     domaines: ["Data & IA", "Cloud / DevOps", "Cybersécurité", "Développement logiciel"],
+    precision:
+      "Ma 4e année se termine en février-mars 2027 : le stage a lieu pendant le premier semestre de ma 5e et dernière année.",
   },
   // Source : CV (avril 2026).
   localisation: { ville: "Diamniadio", pays: "Sénégal", codePays: "SN" },
@@ -335,13 +339,13 @@ export const formation: Formation[] = [
     option: "Systèmes d'Information et Données (SID)",
     etablissement: "Polytech Diamniadio – UAM",
     periode: "Juin 2026 – 2028",
-    details: "En cours (4e année)",
+    details: "En cours (4e année), fin prévue au premier semestre 2028",
   },
   {
     diplome: "Licence en Systèmes Électroniques, Informatiques et de Télécommunications (SEIT)",
     option: "Ingénierie Informatique",
     etablissement: "Polytech Diamniadio – UAM",
-    periode: "Mai 2023 – mai 2026",
+    periode: "Avril 2023 – mai 2026",
     details: "Mention Bien",
   },
 ];
