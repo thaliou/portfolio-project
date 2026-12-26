@@ -113,3 +113,104 @@ export function llmsTxt() {
 
   return lignes.join("\n").trimEnd() + "\n"
 }
+
+/** Ancre d'une section de la page d'accueil, en adresse absolue. */
+const section = (ancre: string) => url(`/#${ancre}`)
+
+/** « Cybersécurité & réseaux » → « cybersecurite-reseaux ». */
+const slug = (texte: string) =>
+  texte
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+
+/**
+ * Contenu de /profil.json : le contenu de data.ts sous forme de données, lu par
+ * d'autres applications (ProfilMatch). Chaque élément a un id préfixé et
+ * stable (« projet:my-way »), un type, un titre, une url (premier lien du
+ * projet, sinon l'ancre de la section) et ses données. Le numéro de téléphone
+ * n'y figure pas.
+ */
+export function profilJson() {
+  const elements = [
+    {
+      id: "profil:presentation",
+      type: "presentation",
+      titre: nomComplet,
+      url: section("Home"),
+      donnees: {
+        titre: profil.titre,
+        intitule: profil.intitule,
+        presentation: profil.presentation,
+        localisation: profil.localisation,
+      },
+    },
+    {
+      id: "profil:recherche",
+      type: "recherche",
+      titre: `${profil.recherche.type} de ${profil.recherche.duree}`,
+      url: section("Home"),
+      donnees: profil.recherche,
+    },
+    {
+      id: "profil:langues",
+      type: "langues",
+      titre: "Langues",
+      url: section("Competences"),
+      donnees: { langues: profil.langues },
+    },
+    {
+      id: "profil:contact",
+      type: "contact",
+      titre: "Contact",
+      url: section("Home"),
+      donnees: {
+        email: profil.email,
+        site: url("/"),
+        liens: liens.map((l) => ({ label: l.label, url: l.url })),
+        ...(profil.cv && { cv: url(profil.cv) }),
+      },
+    },
+    ...competences.map((g) => ({
+      id: `competences:${slug(g.domaine)}`,
+      type: "competences",
+      titre: g.domaine,
+      url: section("Competences"),
+      donnees: { resume: g.resume, competences: g.competences },
+    })),
+    ...experiences.map((e) => ({
+      id: `exp:${e.id}`,
+      type: "experience",
+      titre: `${e.poste} – ${e.entreprise}`,
+      url: section("Experiences"),
+      donnees: { poste: e.poste, entreprise: e.entreprise, periode: e.periode, missions: e.missions },
+    })),
+    ...formation.map(({ id, ...f }) => ({
+      id: `formation:${id}`,
+      type: "formation",
+      titre: f.diplome,
+      url: section("Formation"),
+      donnees: f,
+    })),
+    ...projets.map(({ id, titre, image, imageAlt, ...p }) => ({
+      id: `projet:${id}`,
+      type: "projet",
+      titre,
+      url: p.liens?.[0]?.url ?? section("Projects"),
+      donnees: {
+        ...p,
+        ...(image && { image: url(images[image].src), imageAlt: imageAlt ?? `Aperçu du projet ${titre}` }),
+      },
+    })),
+    ...distinctions.map((d) => ({
+      id: `distinction:${d.id}`,
+      type: "distinction",
+      titre: d.titre,
+      url: section("Distinctions"),
+      donnees: { type: d.type, date: d.date, lieu: d.lieu, description: d.description },
+    })),
+  ]
+  return { version: 1, elements }
+}

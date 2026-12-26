@@ -92,7 +92,13 @@ jobs:
       - name: Test de lisibilité du HTML
         run: npm run test:lisibilite
 
-      # 9. Sauvegarde le dossier out/ comme « artefact » pour que le job
+      # 9. Test « profil.json » : le fichier de données lu par d'autres
+      #    applications (ProfilMatch) est-il un JSON valide, avec des ids
+      #    uniques, des titres, des urls https et tous les projets ? Bloquant.
+      - name: Test de profil.json
+        run: npm run test:profil
+
+      # 10. Sauvegarde le dossier out/ comme « artefact » pour que le job
       #    lighthouse puisse le réutiliser sans refaire le build.
       - name: Conserver le site construit
         uses: actions/upload-artifact@v7
