@@ -86,7 +86,7 @@ export function llmsTxt() {
 
   ajouter("## Projets", "")
   for (const p of projets) {
-    ajouter(`### ${p.titre}`, "", `Domaines : ${p.domaines.join(", ")}.`)
+    ajouter(`### ${p.titre}`, "", `Domaines : ${p.domaines.join(", ")}.`, `Résumé : ${p.resume}`)
     if (p.description) ajouter(p.description)
     if (p.contexte) ajouter(`Contexte : ${p.contexte}`)
     if (p.role) ajouter(`Rôle : ${p.role}`)

@@ -117,6 +117,9 @@ export interface LienProjet {
 export interface Projet {
   titre: string;
   domaines: Domaine[];
+  /** Résumé affiché sur la carte, 160 caractères maximum (3 lignes). Le
+   *  détail (contexte, rôle, résultat…) s'ouvre dans une fenêtre. */
+  resume: string;
   contexte?: string;
   role?: string;
   technologies: string[];
@@ -349,6 +352,7 @@ export const formation: Formation[] = [
 // {
 //   titre: "Nom du projet",
 //   domaines: ["Data & IA"],
+//   resume: "Ce que fait le projet et son résultat, en 160 caractères maximum.",
 //   contexte: "Cadre du projet (cours, stage, hackathon…) et date.",
 //   role: "Ce que j'ai fait personnellement.",
 //   technologies: ["Python", "…"],
@@ -360,6 +364,8 @@ export const projets: Projet[] = [
   {
     titre: "My Way – Guide de campus par QR code, sur réseau 5G ou web",
     domaines: ["Développement logiciel", "Cybersécurité & réseaux", "Cloud / DevOps"],
+    resume:
+      "Guide de campus par QR code, sans GPS : plus court chemin, microservices et réseau 5G. 1er prix d'un hackathon.",
     contexte:
       "Né au Urban Digital Services Hackathon (DIGITAfrica Summer School, octobre 2026), puis poursuivi. Un nouvel arrivant scanne un QR code, touche sa destination et voit le plus court chemin sur le plan du campus, avec la distance, le temps de marche et la photo du bâtiment, sans GPS.",
     role:
@@ -392,6 +398,8 @@ export const projets: Projet[] = [
   {
     titre: "SorghoScan – Reconnaissance des ravageurs du sorgho par l'image",
     domaines: ["Data & IA"],
+    resume:
+      "Reconnaît le ravageur du sorgho à partir d'une photo. 95,9 % d'accuracy sur 97 images de test, application en ligne.",
     contexte:
       "Projet du cours Principes et Techniques de Data Science, en binôme (UAM, décembre 2026). À partir de la photo d'une feuille ou d'une tige abîmée, le modèle propose le ravageur responsable. Aucun jeu d'images public adapté n'existait, à part pour les pucerons : nous avons constitué le nôtre.",
     role:
@@ -426,6 +434,8 @@ export const projets: Projet[] = [
   {
     titre: "BaliseIA – Assistant IA pour la maintenance du balisage aéroportuaire",
     domaines: ["Data & IA"],
+    resume:
+      "Priorise la maintenance de 30 équipements aéroportuaires et propose des actions qu'un expert valide. Données fictives.",
     contexte:
       "Innovation Days ATSA–ASECNA 2026, AI Agents Challenge (ERNAM Dakar), thématique « Maintenance du balisage », groupe G4 de l'UAM (novembre 2026). À partir d'un fichier brut d'incidents et d'interventions sur 30 équipements de balisage (Dakar, Niamey, Abidjan), l'outil priorise les équipements à traiter, propose des recommandations et laisse la décision finale à l'expert métier. Données fictives fournies par les organisateurs.",
     role:
@@ -454,8 +464,10 @@ export const projets: Projet[] = [
   {
     titre: "Spark sur Amazon EMR – Calcul distribué sur un cluster éphémère",
     domaines: ["Data & IA", "Cloud / DevOps"],
+    resume:
+      "100 000 transactions traitées par un cluster AWS de 3 machines, supprimé après 50 minutes.",
     contexte:
-      "Module Big Data (UAM, décembre 2026). Créer un cluster Amazon EMR, calculer avec Spark le chiffre d'affaires par pays de 100 000 transactions stockées dans S3, puis tout supprimer. Jeu de données d'entraînement.",
+      "Module Big Data (UAM, décembre 2026). Créer un cluster Amazon EMR, calculer avec Spark le chiffre d'affaires par pays de 100 000 transactions stockées dans S3, puis tout supprimer. Jeu de données fourni par l'enseignant.",
     role:
       "Projet individuel : script PySpark, rôles IAM, réseau et accès SSH, création du cluster, vérification du résultat, suppression et documentation.",
     technologies: ["Amazon EMR", "Apache Spark", "PySpark", "YARN", "Amazon S3", "IAM", "EC2", "Parquet"],
@@ -477,6 +489,8 @@ export const projets: Projet[] = [
   {
     titre: "Projet GitOps – Chaîne CI/CD sur Kubernetes",
     domaines: ["Cloud / DevOps"],
+    resume:
+      "Déploiement automatique sur Kubernetes depuis Git, avec des règles de conformité appliquées au cluster.",
     contexte: "UE Intégration continue et déploiement continu (UAM, décembre 2026).",
     role: "Conception et réalisation complètes, puis documentation de chaque étape.",
     technologies: ["Kubernetes", "ArgoCD", "Tekton", "OPA Gatekeeper", "WSL2"],
@@ -493,6 +507,8 @@ export const projets: Projet[] = [
   {
     titre: "Infrastructure réseau sécurisée",
     domaines: ["Cybersécurité & réseaux"],
+    resume:
+      "Services Linux avec authentification centralisée, PKI interne et supervision avec alertes.",
     contexte: "Projet Services réseaux & sécurité, Polytech Diamniadio (juillet 2026).",
     role: "Déploiement et sécurisation de l'infrastructure.",
     technologies: [
@@ -517,6 +533,8 @@ export const projets: Projet[] = [
   {
     titre: "Plateforme de gestion des voyages d'études – UAM",
     domaines: ["Développement logiciel"],
+    resume:
+      "Gestion des voyages d'études des enseignants-chercheurs, avec un circuit de validation à 5 rôles.",
     contexte: "Stage de fin de Licence à l'UAM (décembre 2025 – février 2026).",
     role:
       "Analyse des besoins, modélisation de la base de données, développement de bout en bout et documentation technique.",
@@ -530,6 +548,8 @@ export const projets: Projet[] = [
   {
     titre: "Typing Game Athiam",
     domaines: ["Développement logiciel"],
+    resume:
+      "Jeu de dactylographie en JavaScript pour gagner en vitesse et en précision.",
     description:
       "Un jeu de dactylographie interactif conçu pour améliorer la vitesse et la précision de frappe. Développé avec une logique pure en JavaScript pour une performance optimale.",
     technologies: ["HTML5", "CSS3", "JavaScript"],
