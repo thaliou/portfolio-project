@@ -8,6 +8,7 @@ import {
   experiences,
   formation,
   liens,
+  preuvesCompetences,
   profil,
   projets,
   site,
@@ -178,7 +179,12 @@ export function profilJson() {
       type: "competences",
       titre: g.domaine,
       url: section("Competences"),
-      donnees: { resume: g.resume, competences: g.competences },
+      donnees: {
+        resume: g.resume,
+        competences: g.competences,
+        // Ids des éléments qui prouvent chaque compétence ; [] : sans preuve.
+        preuves: Object.fromEntries(g.competences.map((c) => [c, preuvesCompetences[c] ?? []])),
+      },
     })),
     ...experiences.map((e) => ({
       id: `exp:${e.id}`,
@@ -212,5 +218,22 @@ export function profilJson() {
       donnees: { type: d.type, date: d.date, lieu: d.lieu, description: d.description },
     })),
   ]
+  verifierPreuvesCompetences(new Set(elements.map((e) => e.id)))
   return { version: 1, elements }
+}
+
+/**
+ * Fait échouer le build si preuvesCompetences cite une compétence absente de
+ * `competences` (elle serait ignorée sans bruit) ou un id absent de profil.json.
+ */
+function verifierPreuvesCompetences(ids: Set<string>) {
+  const libelles = new Set(competences.flatMap((g) => g.competences))
+  const erreurs: string[] = []
+  for (const [competence, preuves] of Object.entries(preuvesCompetences)) {
+    if (!libelles.has(competence)) erreurs.push(`compétence inconnue : « ${competence} »`)
+    for (const id of preuves) if (!ids.has(id)) erreurs.push(`id inconnu pour « ${competence} » : ${id}`)
+  }
+  if (erreurs.length > 0) {
+    throw new Error(`preuvesCompetences (src/data.ts) : ${erreurs.join(" ; ")}`)
+  }
 }

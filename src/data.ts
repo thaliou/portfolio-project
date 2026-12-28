@@ -314,6 +314,81 @@ export const competences: GroupeCompetences[] = [
   },
 ];
 
+// Preuves de chaque compétence : ids (ceux de /profil.json) des projets et
+// expériences où elle a été utilisée. Les libellés sont exactement ceux de
+// `competences` ci-dessus. Une compétence absente d'ici n'a pas de preuve : elle
+// reste affichée, mais ProfilMatch ne la tient pas pour prouvée.
+// Non affiché sur le site ; publié dans /profil.json. Le build échoue si un
+// libellé ou un id n'existe pas.
+export const preuvesCompetences: Record<string, string[]> = {
+  // Data & IA
+  Python: ["projet:sorghoscan", "projet:baliseia", "projet:emr"],
+  pandas: ["projet:sorghoscan", "projet:baliseia"],
+  "scikit-learn": ["projet:sorghoscan"],
+  "TensorFlow / Keras": ["projet:sorghoscan"],
+  "Deep learning (classification d'images)": ["projet:sorghoscan"],
+  "Agents IA (Copilot Studio)": ["projet:baliseia"],
+  "Préparation et contrôle qualité des données": ["projet:sorghoscan", "projet:baliseia"],
+  Streamlit: ["projet:sorghoscan"],
+  "Apache Spark / PySpark": ["projet:emr"],
+  Parquet: ["projet:emr"],
+  SQL: ["projet:reseau"],
+  MySQL: ["projet:reseau"],
+  "MongoDB (NoSQL)": ["projet:voyages-uam", "exp:stage-uam"],
+  "Modélisation de données (PowerAMC)": ["projet:voyages-uam", "exp:stage-uam"],
+  "Analyse des besoins": ["projet:voyages-uam", "exp:stage-uam"],
+  "Google Colab": ["projet:sorghoscan"],
+
+  // Cloud / DevOps
+  Kubernetes: ["projet:gitops"],
+  GitOps: ["projet:gitops"],
+  ArgoCD: ["projet:gitops"],
+  "CI/CD": ["projet:gitops", "projet:my-way"],
+  Tekton: ["projet:gitops"],
+  "OPA Gatekeeper (policy as code)": ["projet:gitops"],
+  "AWS (EMR, S3, IAM, EC2)": ["projet:emr"],
+  Docker: ["projet:my-way", "projet:reseau"],
+  "Docker Compose": ["projet:my-way"],
+  "GitHub Actions": ["projet:my-way"],
+  "Git / GitHub": ["projet:gitops", "projet:my-way"],
+  Linux: ["projet:reseau"],
+  WSL2: ["projet:gitops"],
+  "Virtualisation (VirtualBox, VMware)": ["projet:reseau"],
+
+  // Cybersécurité & réseaux
+  "Sécurité réseau": ["projet:reseau"],
+  "PKI / certificats TLS": ["projet:reseau"],
+  LDAP: ["projet:reseau"],
+  Kerberos: ["projet:reseau"],
+  "802.1X": ["projet:reseau"],
+  "Supervision (Zabbix, SNMP)": ["projet:reseau"],
+  "Administration Linux (DNS, DHCP, messagerie, partage de fichiers)": ["projet:reseau"],
+  "SSH, FTPS, TLS": ["projet:reseau"],
+  GNS3: ["projet:reseau"],
+  "5G (cœur de réseau, RAN gNodeB, UE virtuels)": ["projet:my-way"],
+
+  // Développement logiciel
+  JavaScript: ["projet:baliseia", "projet:voyages-uam", "exp:stage-uam", "projet:typing-game"],
+  TypeScript: ["projet:my-way"],
+  React: ["projet:my-way", "projet:voyages-uam", "exp:stage-uam"],
+  "Node.js": ["projet:voyages-uam", "exp:stage-uam"],
+  Express: ["projet:voyages-uam", "exp:stage-uam"],
+  MongoDB: ["projet:voyages-uam", "exp:stage-uam"],
+  MERN: ["projet:voyages-uam", "exp:stage-uam"],
+  Java: ["projet:my-way"],
+  "Spring Boot": ["projet:my-way"],
+  Microservices: ["projet:my-way"],
+  PostgreSQL: ["projet:my-way"],
+  "API REST": ["projet:my-way"],
+  "Tests automatisés": ["projet:my-way"],
+  PHP: ["projet:reseau"],
+  "HTML / CSS": ["projet:baliseia", "projet:typing-game"],
+  "Documentation technique": ["projet:emr", "projet:gitops", "projet:voyages-uam", "exp:stage-uam"],
+
+  // Sans preuve (restent affichées) : VPN IPsec, Wireshark, Packet Tracer,
+  // SQL Server, Bash, Jupyter, Anaconda.
+};
+
 export const experiences: Experience[] = [
   {
     id: "interprest",
@@ -545,6 +620,13 @@ export const projets: Projet[] = [
       "Kerberos",
       "802.1X",
       "Zabbix / SNMP",
+      "GNS3",
+      "VMware",
+      "Docker",
+      "SSH",
+      "FTPS",
+      "PHP",
+      "MySQL",
     ],
     resultat: "Authentification centralisée et supervision avec alertes automatiques.",
     image: "projects/projet1.png",
