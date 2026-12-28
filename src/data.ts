@@ -343,7 +343,7 @@ export const preuvesCompetences: Record<string, string[]> = {
   Kubernetes: ["projet:gitops"],
   GitOps: ["projet:gitops"],
   ArgoCD: ["projet:gitops"],
-  "CI/CD": ["projet:gitops", "projet:my-way"],
+  "CI/CD": ["projet:gitops"],
   Tekton: ["projet:gitops"],
   "OPA Gatekeeper (policy as code)": ["projet:gitops"],
   "AWS (EMR, S3, IAM, EC2)": ["projet:emr"],
