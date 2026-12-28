@@ -2,7 +2,8 @@
 // applications (ProfilMatch), après le build.
 //
 // Contrôles : JSON valide, ids uniques, aucun titre vide, une url https pour
-// chaque élément, tous les projets de src/data.ts présents, pas de numéro de
+// chaque élément, tous les projets de src/data.ts présents, preuves des
+// compétences cohérentes (compétences et ids existants), pas de numéro de
 // téléphone.
 //
 // Utilisation : node scripts/check-profil-json.mjs [chemin/vers/profil.json]
@@ -51,6 +52,30 @@ for (const id of idsProjets) {
   if (!vus.has(`projet:${id}`)) erreurs.push(`projet absent : projet:${id}`);
 }
 
+// Preuves des compétences : chaque groupe competences: a un champ preuves dont
+// les clés sont exactement ses compétences, et chaque id cité existe.
+let preuvesCitees = 0;
+for (const groupe of elements.filter((el) => el.type === "competences")) {
+  const liste = groupe.donnees?.competences ?? [];
+  const preuves = groupe.donnees?.preuves;
+  if (!preuves || typeof preuves !== "object") {
+    erreurs.push(`preuves absentes : ${groupe.id}`);
+    continue;
+  }
+  for (const competence of Object.keys(preuves)) {
+    if (!liste.includes(competence)) erreurs.push(`preuve pour une compétence inconnue de ${groupe.id} : « ${competence} »`);
+  }
+  for (const competence of liste) {
+    if (!Array.isArray(preuves[competence])) erreurs.push(`compétence sans entrée dans preuves : ${groupe.id} « ${competence} »`);
+  }
+  for (const [competence, ids] of Object.entries(preuves)) {
+    for (const id of Array.isArray(ids) ? ids : []) {
+      preuvesCitees++;
+      if (!vus.has(id)) erreurs.push(`id inconnu cité comme preuve de « ${competence} » : ${id}`);
+    }
+  }
+}
+
 // Pas de numéro de téléphone.
 const texte = JSON.stringify(profil);
 const telephone = data.match(/international: "([^"]+)"/)?.[1];
@@ -58,7 +83,7 @@ if (/"telephone"/i.test(texte) || (telephone && texte.includes(telephone)) || te
   erreurs.push("le numéro de téléphone ne doit pas figurer dans profil.json");
 }
 
-console.log(`${file} : ${elements.length} éléments, dont ${idsProjets.length} projets attendus`);
+console.log(`${file} : ${elements.length} éléments, dont ${idsProjets.length} projets attendus ; ${preuvesCitees} preuves de compétences citées`);
 if (erreurs.length > 0) {
   for (const e of erreurs) console.error(`Échec : ${e}`);
   if (process.env.GITHUB_ACTIONS) {
@@ -66,4 +91,4 @@ if (erreurs.length > 0) {
   }
   process.exit(1);
 }
-console.log("OK : profil.json valide, ids uniques, titres et urls corrects, tous les projets présents.");
+console.log("OK : profil.json valide, ids uniques, titres et urls corrects, tous les projets présents, preuves des compétences cohérentes.");

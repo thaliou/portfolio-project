@@ -314,6 +314,81 @@ export const competences: GroupeCompetences[] = [
   },
 ];
 
+// Preuves de chaque compétence : ids (ceux de /profil.json) des projets et
+// expériences où elle a été utilisée. Les libellés sont exactement ceux de
+// `competences` ci-dessus. Une compétence absente d'ici n'a pas de preuve : elle
+// reste affichée, mais ProfilMatch ne la tient pas pour prouvée.
+// Non affiché sur le site ; publié dans /profil.json. Le build échoue si un
+// libellé ou un id n'existe pas.
+export const preuvesCompetences: Record<string, string[]> = {
+  // Data & IA
+  Python: ["projet:sorghoscan", "projet:baliseia", "projet:emr"],
+  pandas: ["projet:sorghoscan", "projet:baliseia"],
+  "scikit-learn": ["projet:sorghoscan"],
+  "TensorFlow / Keras": ["projet:sorghoscan"],
+  "Deep learning (classification d'images)": ["projet:sorghoscan"],
+  "Agents IA (Copilot Studio)": ["projet:baliseia"],
+  "Préparation et contrôle qualité des données": ["projet:sorghoscan", "projet:baliseia"],
+  Streamlit: ["projet:sorghoscan"],
+  "Apache Spark / PySpark": ["projet:emr"],
+  Parquet: ["projet:emr"],
+  SQL: ["projet:smarttech"],
+  MySQL: ["projet:smarttech"],
+  "MongoDB (NoSQL)": ["projet:voyages-uam", "exp:stage-uam"],
+  "Modélisation de données (PowerAMC)": ["projet:voyages-uam", "exp:stage-uam"],
+  "Analyse des besoins": ["projet:voyages-uam", "exp:stage-uam"],
+  "Google Colab": ["projet:sorghoscan"],
+
+  // Cloud / DevOps
+  Kubernetes: ["projet:gitops"],
+  GitOps: ["projet:gitops"],
+  ArgoCD: ["projet:gitops"],
+  "CI/CD": ["projet:gitops"],
+  Tekton: ["projet:gitops"],
+  "OPA Gatekeeper (policy as code)": ["projet:gitops"],
+  "AWS (EMR, S3, IAM, EC2)": ["projet:emr"],
+  Docker: ["projet:my-way", "projet:smarttech"],
+  "Docker Compose": ["projet:my-way"],
+  "GitHub Actions": ["projet:my-way"],
+  "Git / GitHub": ["projet:gitops", "projet:my-way"],
+  Linux: ["projet:reseau", "projet:smarttech"],
+  WSL2: ["projet:gitops"],
+  "Virtualisation (VirtualBox, VMware)": ["projet:smarttech"],
+
+  // Cybersécurité & réseaux
+  "Sécurité réseau": ["projet:reseau", "projet:smarttech"],
+  "PKI / certificats TLS": ["projet:reseau"],
+  LDAP: ["projet:reseau", "projet:smarttech"],
+  Kerberos: ["projet:reseau", "projet:smarttech"],
+  "802.1X": ["projet:reseau"],
+  "Supervision (Zabbix, SNMP)": ["projet:reseau"],
+  "Administration Linux (DNS, DHCP, messagerie, partage de fichiers)": ["projet:reseau", "projet:smarttech"],
+  "SSH, FTPS, TLS": ["projet:reseau", "projet:smarttech"],
+  GNS3: ["projet:smarttech"],
+  "5G (cœur de réseau, RAN gNodeB, UE virtuels)": ["projet:my-way"],
+
+  // Développement logiciel
+  JavaScript: ["projet:baliseia", "projet:voyages-uam", "exp:stage-uam", "projet:typing-game"],
+  TypeScript: ["projet:my-way"],
+  React: ["projet:my-way", "projet:voyages-uam", "exp:stage-uam"],
+  "Node.js": ["projet:voyages-uam", "exp:stage-uam"],
+  Express: ["projet:voyages-uam", "exp:stage-uam"],
+  MongoDB: ["projet:voyages-uam", "exp:stage-uam"],
+  MERN: ["projet:voyages-uam", "exp:stage-uam"],
+  Java: ["projet:my-way"],
+  "Spring Boot": ["projet:my-way"],
+  Microservices: ["projet:my-way"],
+  PostgreSQL: ["projet:my-way"],
+  "API REST": ["projet:my-way"],
+  "Tests automatisés": ["projet:my-way"],
+  PHP: ["projet:smarttech"],
+  "HTML / CSS": ["projet:baliseia", "projet:typing-game"],
+  "Documentation technique": ["projet:emr", "projet:gitops", "projet:voyages-uam", "exp:stage-uam"],
+
+  // Sans preuve (restent affichées) : VPN IPsec, Wireshark, Packet Tracer,
+  // SQL Server, Bash, Jupyter, Anaconda.
+};
+
 export const experiences: Experience[] = [
   {
     id: "interprest",
@@ -549,9 +624,37 @@ export const projets: Projet[] = [
     resultat: "Authentification centralisée et supervision avec alertes automatiques.",
     image: "projects/projet1.png",
     liens: [
-      { type: "code", label: "GitHub", url: "https://github.com/thaliou/projet-reseau-securise" },
       // À COMPLÉTER : ajouter le site statique quand il sera en ligne.
     ],
+  },
+  {
+    id: "smarttech",
+    titre: "Réseau d'entreprise segmenté – SMARTTECH",
+    domaines: ["Cybersécurité & réseaux"],
+    resume:
+      "Réseau d'une entreprise fictive, simulé sous GNS3 : pare-feu, DMZ, zone invités, authentification centralisée et téléphonie IP.",
+    contexte: "Projet de fin de module de Licence 3, à trois (juin 2025).",
+    role:
+      "Travail mené à trois sur l'ensemble du projet : choix techniques et mise en place décidés et réalisés en commun.",
+    technologies: [
+      "GNS3",
+      "VMware",
+      "Docker",
+      "nftables",
+      "LDAP",
+      "Kerberos",
+      "FreeRADIUS",
+      "Asterisk",
+      "Nextcloud",
+      "Samba",
+      "Nginx",
+      "Squid",
+      "MariaDB",
+    ],
+    resultat: "Réseau segmenté en zones, avec accès Wi-Fi et services reliés à une authentification centralisée.",
+    // Pas d'image : la vignette du domaine s'affiche.
+    liens: [{ type: "code", label: "GitHub", url: "https://github.com/thaliou/projet-reseau-securise" }],
+    note: "Le dépôt contient aussi des TP de services Linux (2024-2025) : SSH, FTPS, DNS, DHCP et une application web PHP / MySQL.",
   },
   {
     id: "voyages-uam",
