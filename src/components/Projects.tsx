@@ -3,7 +3,7 @@ import Icon from "./Icon"
 import Picture from "./Picture"
 import DetailProjet from "./DetailProjet"
 import { ExternalLink, Github, Video } from "lucide-react";
-import { competences, projets, sections, type LienProjet, type Projet } from "@/data"
+import { ancreProjet, competences, projets, sections, type LienProjet, type Projet } from "@/data"
 
 const ICONES_LIENS = { demo: Video, site: ExternalLink, code: Github }
 
@@ -122,10 +122,11 @@ const Projects = () => {
                 (rangées égales) : place réservée pour 2 lignes de titre et
                 3 lignes de résumé, boutons alignés en bas. */}
             <ul className="grid md:grid-cols-2 auto-rows-fr gap-6">
-                {projets.map((projet, i) => {
+                {projets.map((projet) => {
                     const autres = projet.technologies.length - TECHNOLOGIES_CARTE
                     return (
-                        <li key={projet.titre} className="carte flex flex-col">
+                        // Ancre stable (#projet-<id>), citée par /profil.json.
+                        <li key={projet.id} id={ancreProjet(projet.id)} className="carte flex flex-col scroll-mt-6">
                             <Visuel projet={projet} />
                             <h3 className="mb-1 text-lg font-bold min-h-[2lh]">
                                 {projet.titre}
@@ -158,7 +159,7 @@ const Projects = () => {
                                     <BoutonLien key={lien.url} lien={lien} projet={projet.titre} />
                                 ))}
                                 {aUnDetail(projet) && (
-                                    <DetailProjet titre={projet.titre} id={`projet-${i + 1}`}>
+                                    <DetailProjet titre={projet.titre} id={`${ancreProjet(projet.id)}-detail`}>
                                         <Detail projet={projet} />
                                     </DetailProjet>
                                 )}

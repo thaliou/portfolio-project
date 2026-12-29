@@ -144,6 +144,9 @@ export interface Projet {
   note?: string;
 }
 
+/** Ancre stable de la carte d'un projet (« projet-my-way »), lien #projet-<id>. */
+export const ancreProjet = (id: string) => `projet-${id}`;
+
 export interface Distinction {
   /** Identifiant unique et stable (lu par /profil.json) : ne pas le modifier. */
   id: string;
@@ -224,6 +227,7 @@ export const competences: GroupeCompetences[] = [
       "TensorFlow / Keras",
       "Deep learning (classification d'images)",
       "Agents IA (Copilot Studio)",
+      "API de modèles de langage (Gemini)",
       "Préparation et contrôle qualité des données",
       "Streamlit",
       "Apache Spark / PySpark",
@@ -238,7 +242,7 @@ export const competences: GroupeCompetences[] = [
       "Anaconda",
       "Google Colab",
       // À COMPLÉTER : autres outils data/IA réellement pratiqués
-      // (ex. Power BI, API de modèles de langage…).
+      // (ex. Power BI…).
     ],
   },
   {
@@ -295,6 +299,7 @@ export const competences: GroupeCompetences[] = [
       "JavaScript",
       "TypeScript",
       "React",
+      "Next.js",
       "Node.js",
       "Express",
       "MongoDB",
@@ -304,11 +309,13 @@ export const competences: GroupeCompetences[] = [
       "Microservices",
       "PostgreSQL",
       "API REST",
+      "JWT",
       "Tests automatisés",
       "Python",
       "PHP",
       "Bash",
       "HTML / CSS",
+      "Tailwind CSS",
       "Documentation technique",
     ],
   },
@@ -328,6 +335,7 @@ export const preuvesCompetences: Record<string, string[]> = {
   "TensorFlow / Keras": ["projet:sorghoscan"],
   "Deep learning (classification d'images)": ["projet:sorghoscan"],
   "Agents IA (Copilot Studio)": ["projet:baliseia"],
+  "API de modèles de langage (Gemini)": ["projet:profilmatch"],
   "Préparation et contrôle qualité des données": ["projet:sorghoscan", "projet:baliseia"],
   Streamlit: ["projet:sorghoscan"],
   "Apache Spark / PySpark": ["projet:emr"],
@@ -349,7 +357,7 @@ export const preuvesCompetences: Record<string, string[]> = {
   "AWS (EMR, S3, IAM, EC2)": ["projet:emr"],
   Docker: ["projet:my-way", "projet:smarttech"],
   "Docker Compose": ["projet:my-way"],
-  "GitHub Actions": ["projet:my-way"],
+  "GitHub Actions": ["projet:my-way", "projet:profilmatch"],
   "Git / GitHub": ["projet:gitops", "projet:my-way"],
   Linux: ["projet:reseau", "projet:smarttech"],
   WSL2: ["projet:gitops"],
@@ -369,8 +377,9 @@ export const preuvesCompetences: Record<string, string[]> = {
 
   // Développement logiciel
   JavaScript: ["projet:baliseia", "projet:voyages-uam", "exp:stage-uam", "projet:typing-game"],
-  TypeScript: ["projet:my-way"],
-  React: ["projet:my-way", "projet:voyages-uam", "exp:stage-uam"],
+  TypeScript: ["projet:my-way", "projet:profilmatch"],
+  React: ["projet:my-way", "projet:profilmatch", "projet:voyages-uam", "exp:stage-uam"],
+  "Next.js": ["projet:profilmatch"],
   "Node.js": ["projet:voyages-uam", "exp:stage-uam"],
   Express: ["projet:voyages-uam", "exp:stage-uam"],
   MongoDB: ["projet:voyages-uam", "exp:stage-uam"],
@@ -380,9 +389,11 @@ export const preuvesCompetences: Record<string, string[]> = {
   Microservices: ["projet:my-way"],
   PostgreSQL: ["projet:my-way"],
   "API REST": ["projet:my-way"],
-  "Tests automatisés": ["projet:my-way"],
+  JWT: ["projet:my-way"],
+  "Tests automatisés": ["projet:my-way", "projet:profilmatch"],
   PHP: ["projet:smarttech"],
   "HTML / CSS": ["projet:baliseia", "projet:typing-game"],
+  "Tailwind CSS": ["projet:profilmatch"],
   "Documentation technique": ["projet:emr", "projet:gitops", "projet:voyages-uam", "exp:stage-uam"],
 
   // Sans preuve (restent affichées) : VPN IPsec, Wireshark, Packet Tracer,
@@ -470,6 +481,7 @@ export const projets: Projet[] = [
       "Java",
       "Spring Boot",
       "Spring Cloud Gateway",
+      "JWT",
       "PostgreSQL",
       "Docker Compose",
       "GitHub Actions",
@@ -487,6 +499,31 @@ export const projets: Projet[] = [
     image: "projects/my-way.png",
     imageAlt: "Éditeur d'allées de My Way sur le plan de l'EPT",
     liens: [{ type: "code", label: "GitHub", url: "https://github.com/thaliou/campus-guide-5g" }],
+  },
+  {
+    id: "profilmatch",
+    titre: "ProfilMatch – Assistant IA de comparaison à une offre",
+    domaines: ["Data & IA", "Développement logiciel"],
+    resume:
+      "Compare mon profil à une offre de stage, exigence par exigence, avec un lien vers chaque preuve.",
+    contexte: "Projet personnel (décembre 2026).",
+    role: "Cadrage, choix, tests et validation ; code écrit avec l'aide d'un assistant IA.",
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "API Gemini",
+      "zod",
+      "Vitest",
+      "GitHub Actions",
+    ],
+    resultat: [
+      "Le modèle cite, le serveur vérifie chaque preuve.",
+      "12 cas sur 12 réussis lors d'un contrôle sur des cas inédits (petit jeu).",
+    ],
+    // Pas d'image pour l'instant ; pas de démo : l'application n'est pas encore en ligne.
+    liens: [{ type: "code", label: "GitHub", url: "https://github.com/thaliou/profilmatch" }],
   },
   {
     id: "sorghoscan",
