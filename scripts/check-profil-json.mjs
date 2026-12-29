@@ -52,6 +52,14 @@ for (const id of idsProjets) {
   if (!vus.has(`projet:${id}`)) erreurs.push(`projet absent : projet:${id}`);
 }
 
+// url d'un projet : son premier lien, sinon l'ancre de sa carte (#projet-<id>).
+for (const el of elements.filter((e) => e.type === "projet")) {
+  const attendue = el.donnees?.liens?.[0]?.url;
+  const id = el.id.replace(/^projet:/, "");
+  const ok = attendue ? el.url === attendue : el.url.endsWith(`/#projet-${id}`);
+  if (!ok) erreurs.push(`url de ${el.id} : premier lien ou ancre #projet-${id} attendu, trouvé ${el.url}`);
+}
+
 // Preuves des compétences : chaque groupe competences: a un champ preuves dont
 // les clés sont exactement ses compétences, et chaque id cité existe.
 let preuvesCitees = 0;

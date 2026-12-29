@@ -3,6 +3,7 @@
 // Tout est dérivé de data.ts : rien à modifier ici pour mettre le site à jour.
 
 import {
+  ancreProjet,
   competences,
   distinctions,
   experiences,
@@ -204,7 +205,7 @@ export function profilJson() {
       id: `projet:${id}`,
       type: "projet",
       titre,
-      url: p.liens?.[0]?.url ?? section("Projects"),
+      url: p.liens?.[0]?.url ?? section(ancreProjet(id)),
       donnees: {
         ...p,
         ...(image && { image: url(images[image].src), imageAlt: imageAlt ?? `Aperçu du projet ${titre}` }),
